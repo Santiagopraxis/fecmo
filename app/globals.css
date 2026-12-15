@@ -67,7 +67,7 @@
   /* Tinta */
   --ink: #062c47;
   --ink-2: #4d6475;
-  --ink-3: #8a9ba8;
+  --ink-3: #5b6b78; /* contraste 5.5:1 sobre blanco (WCAG AA) */
   --line: #e1e8ed;
 
   /* Marca FECMO */
@@ -228,9 +228,15 @@
     line-height: 0.92;
   }
   /* Título que nunca se corta: el tamaño baja si la palabra más larga (--chars) no cabe en la columna */
+  /* Titular sobre foto grande: misma escala y aire que el hero del inicio */
+  .t-photo {
+    --fit-max: clamp(2.3rem, 5.2vw, 5.4rem);
+    font-size: var(--fit-max);
+    line-height: 0.86;
+  }
   .t-fit {
     --fit-w: calc(100vw - 2.5rem);
-    font-size: min(clamp(3rem, 8.5vw, 9rem), calc(var(--fit-w) / (var(--chars, 8) * 0.62)));
+    font-size: min(var(--fit-max, clamp(3rem, 8.5vw, 9rem)), calc(var(--fit-w) / (var(--chars, 8) * 0.62)));
   }
   @media (min-width: 640px) {
     .t-fit { --fit-w: calc(100vw - 4rem); }
@@ -305,3 +311,13 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* Con el menú abierto el botón flotante de WhatsApp se oculta (el menú ya trae su propio contacto) */
+html.menu-open .wa-float { visibility: hidden; }
+
+/* Entrada del hero en la primera carga: CSS puro, visible antes de que cargue el JavaScript */
+@keyframes hero-rise { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes hero-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero-rise { animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-fade { animation: hero-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .hero-rise, .hero-fade { animation: none; } }

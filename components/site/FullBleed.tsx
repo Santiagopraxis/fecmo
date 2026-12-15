@@ -42,7 +42,7 @@ export function FullBleed({
 
   return (
     <section className={`relative isolate flex overflow-hidden text-white ${height} ${isCenter ? "items-center justify-center text-center" : "items-end"}`}>
-      <RevealImage src={image} position={position} priority={priority} className="absolute inset-0 -z-20" parallax={10} />
+      <RevealImage src={image} sizes="(orientation: portrait) 220vw, 100vw" position={position} priority={priority} className="absolute inset-0 -z-20" parallax={10} />
       <div
         className="absolute inset-0 -z-10"
         style={{
@@ -51,20 +51,20 @@ export function FullBleed({
             : `linear-gradient(to top, rgba(6,44,71,${shade + 0.45}) 0%, rgba(6,44,71,${shade}) 40%, rgba(6,44,71,0) 75%)`,
         }}
       />
-      <div className={isCenter ? "px-6" : "wrap w-full pb-14 sm:pb-20"}>
+      <div className={isCenter ? "px-6" : "w-full px-5 pb-14 sm:px-8 sm:pb-16 lg:px-12"}>
         {label && (
           <Reveal y={14}>
             <p className="lbl text-white/80">{label}</p>
           </Reveal>
         )}
-        <LineReveal lines={title} className={`t-big mt-4 text-white ${isCenter ? "mx-auto" : "max-w-4xl"}`} />
+        <LineReveal lines={title} className={`t-giant t-photo mt-3 text-white ${isCenter ? "mx-auto" : "max-w-[16ch]"}`} />
         {text && (
           <Reveal delay={0.15} y={16}>
-            <p className={`mt-5 max-w-md text-[16.5px] leading-relaxed text-white/85 ${isCenter ? "mx-auto" : ""}`}>{text}</p>
+            <p className={`mt-5 max-w-[34ch] text-[15px] leading-snug text-white/85 ${isCenter ? "mx-auto" : ""}`}>{text}</p>
           </Reveal>
         )}
         {(cta || secondary) && (
-          <Reveal delay={0.25} y={16} className={`mt-8 flex flex-wrap gap-3 ${isCenter ? "justify-center" : ""}`}>
+          <Reveal delay={0.25} y={16} className={`mt-6 flex flex-wrap gap-3 ${isCenter ? "justify-center" : ""}`}>
             {cta && btn(cta, "btn-lux btn-lux-white")}
             {secondary && btn(secondary, "btn-lux btn-lux-ghost")}
           </Reveal>

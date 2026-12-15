@@ -43,7 +43,7 @@ export function PageIntro({
   if (image) {
     return (
       <header className="relative isolate flex min-h-[360px] items-end overflow-hidden text-white sm:min-h-[420px]">
-        <Image src={image} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+        <Image src={image} alt="" fill priority sizes="(orientation: portrait) 220vw, 100vw" className="-z-20 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark/85 via-brand-navy-dark/40 to-brand-navy-dark/10" />
         <div className="wrap w-full pb-10 pt-16 sm:pb-14">
           {crumbs && <Breadcrumbs items={crumbs} light />}

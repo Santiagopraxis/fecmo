@@ -81,7 +81,7 @@ export default function Home() {
           { href: "/productos/hornos-para-pollos", image: "/editorial/asadero.jpg", label: "Hornos para pollos", title: "Asar a la vista" },
         ].map((t, i) => (
           <Link key={t.href} href={t.href} className="group relative isolate flex h-[78svh] min-h-[520px] items-end overflow-hidden text-white">
-            <RevealImage src={t.image} sizes="(max-width: 768px) 100vw, 50vw" className="absolute inset-0 -z-20" from={i === 0 ? "left" : "right"} />
+            <RevealImage src={t.image} sizes="(max-width: 768px) 230vw, 85vw" className="absolute inset-0 -z-20" from={i === 0 ? "left" : "right"} />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark/80 via-brand-navy-dark/10 to-transparent transition-opacity duration-700 group-hover:opacity-90" />
             <div className="w-full p-8 sm:p-12">
               <p className="lbl text-white/75">{t.label}</p>
@@ -149,7 +149,7 @@ export default function Home() {
 
       {/* Nuestra gente: foto grande + texto */}
       <section className="grid grid-cols-1 lg:grid-cols-2">
-        <RevealImage src="/editorial/equipo.jpg" position="50% 35%" sizes="(max-width: 1024px) 100vw, 50vw" className="relative h-[70svh] lg:h-auto lg:min-h-[760px]" />
+        <RevealImage src="/editorial/equipo-grupo.jpg" alt="Equipo de Industrias FECMO" position="50% 40%" quality={90} parallax={0} sizes="(max-width: 1024px) 190vw, 60vw" className="relative h-[70svh] lg:h-auto lg:min-h-[760px]" />
         <div className="flex items-center bg-paper-2 px-6 py-20 sm:px-12 lg:px-20">
           <div className="max-w-lg">
             <p className="lbl text-ink-3">Nosotros</p>

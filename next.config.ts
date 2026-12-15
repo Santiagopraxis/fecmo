@@ -33,6 +33,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
   },
   // fecmo.vercel.app es solo la dirección técnica de Vercel: se redirige al dominio oficial para no duplicar contenido en Google.
   async redirects() {

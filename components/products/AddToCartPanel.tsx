@@ -43,7 +43,7 @@ export function AddToCartPanel({ product }: { product: Product }) {
               addItem(product, qty);
               toast.success("Agregado al carrito", { description: `${title} × ${qty}` });
             }}
-            className="btn-lux btn-lux-dark h-12 flex-1"
+            className="btn-lux btn-lux-dark h-12 min-w-0 flex-1 whitespace-nowrap px-3 max-[380px]:text-[11px] max-[380px]:tracking-[0.1em]"
           >
             Agregar al carrito
           </button>

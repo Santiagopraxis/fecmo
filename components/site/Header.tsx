@@ -5,7 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Search } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { CartButton } from "@/components/site/CartButton";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { ProductShot } from "@/components/products/ProductShot";
@@ -32,7 +32,7 @@ export function Header({ categories, images, fromPrices }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mega, setMega] = useState<number | null>(null); // familia abierta en el súper menú
   const [menuFamily, setMenuFamily] = useState(0); // familia activa en el menú a pantalla completa
-  const [mobileFamily, setMobileFamily] = useState<number | null>(0);
+  const [mobileFamily, setMobileFamily] = useState<number | null>(null);
   const [hidden, setHidden] = useState(false);
   const [compact, setCompact] = useState(false);
   const [workshop, setWorkshop] = useState<{ open: boolean; text: string } | null>(null);
@@ -64,6 +64,9 @@ export function Header({ categories, images, fromPrices }: Props) {
 
   useEffect(() => {
     document.documentElement.classList.toggle("lenis-stopped", menuOpen);
+    document.documentElement.classList.toggle("menu-open", menuOpen);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- el menú siempre abre en el primer nivel
+    if (!menuOpen) setMobileFamily(null);
     document.body.style.overflow = menuOpen ? "hidden" : "";
   }, [menuOpen]);
 
@@ -416,69 +419,164 @@ export function Header({ categories, images, fromPrices }: Props) {
               </div>
             </div>
 
-            {/* Celular: familias desplegables con fotos */}
-            <div className="px-5 pb-28 pt-24 lg:hidden">
+            {/* Celular y tablet: menú en dos niveles (familias → categorías), pensado para el pulgar */}
+            <div className="flex min-h-full flex-col px-5 pb-6 pt-[88px] sm:px-8 lg:hidden">
               <button
                 onClick={() => {
                   setMenuOpen(false);
                   openSearch();
                 }}
-                className="flex h-12 w-full items-center gap-3 rounded-full border border-line px-5 text-left text-[15px] text-ink-3"
+                className="flex h-12 w-full shrink-0 items-center gap-3 rounded-full bg-paper-2 px-5 text-left text-[15px] text-ink-3"
               >
-                <Search className="h-4 w-4 text-ink-2" strokeWidth={1.8} />
+                <Search className="h-[18px] w-[18px] text-brand-navy-dark" strokeWidth={1.8} />
                 Buscar equipos
               </button>
-              <ul className="mt-4">
-                {CATEGORY_GROUPS.map((g, i) => {
-                  const isOpen = mobileFamily === i;
-                  return (
-                    <li key={g.name} className="border-b border-line">
+
+              <div className="relative mt-6 flex-1">
+                <AnimatePresence mode="wait" initial={false}>
+                  {mobileFamily === null ? (
+                    <motion.div
+                      key="familias"
+                      initial={{ opacity: 0, x: -24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -24 }}
+                      transition={{ duration: 0.28, ease }}
+                    >
+                      <p className="lbl text-ink-3">Equipos · {total}</p>
+                      <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
+                        {CATEGORY_GROUPS.map((g, i) => {
+                          const thumb = images[g.slugs[0]];
+                          return (
+                            <motion.li
+                              key={g.name}
+                              initial={{ opacity: 0, y: 14 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.45, delay: 0.12 + i * 0.045, ease }}
+                              className="border-b border-line"
+                            >
+                              <button type="button" onClick={() => setMobileFamily(i)} className="group flex w-full items-center gap-4 py-3.5 text-left">
+                                <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-line bg-white">
+                                  {thumb && <ProductShot src={thumb} alt="" sizes="56px" pad="10%" maxScale={1} />}
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="block font-heading text-[23px] font-semibold leading-tight text-brand-navy-dark">{g.short}</span>
+                                  <span className="block text-[12.5px] text-ink-3">
+                                    {familyCount(i)} equipos · {g.slugs.length} {g.slugs.length === 1 ? "categoría" : "categorías"}
+                                  </span>
+                                </span>
+                                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-paper-2 text-brand-navy-dark transition-colors group-active:bg-brand-navy-dark group-active:text-white">
+                                  <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                                </span>
+                              </button>
+                            </motion.li>
+                          );
+                        })}
+                      </ul>
+                      <motion.nav
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        transition={{ duration: 0.4, delay: 0.45 }}
+                        className="mt-6 grid grid-cols-3 gap-2"
+                        aria-label="Empresa"
+                      >
+                        {[
+                          { href: "/productos", label: "Catálogo" },
+                          { href: "/nosotros", label: "Nosotros" },
+                          { href: "/contacto", label: "Contacto" },
+                        ].map((l) => (
+                          <Link
+                            key={l.href}
+                            href={l.href}
+                            onClick={() => setMenuOpen(false)}
+                            className={`rounded-2xl border px-3 py-3 text-center text-[14px] font-medium transition-colors ${
+                              pathname === l.href ? "border-brand-navy-dark bg-brand-navy-dark text-white" : "border-line text-brand-navy-dark active:bg-paper-2"
+                            }`}
+                          >
+                            {l.label}
+                          </Link>
+                        ))}
+                      </motion.nav>
+                    </motion.div>
+                  ) : (
+                    <motion.div
+                      key={`familia-${mobileFamily}`}
+                      initial={{ opacity: 0, x: 24 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: 24 }}
+                      transition={{ duration: 0.28, ease }}
+                    >
                       <button
                         type="button"
-                        onClick={() => setMobileFamily(isOpen ? null : i)}
-                        aria-expanded={isOpen}
-                        className="flex w-full items-center justify-between py-4 text-left"
+                        onClick={() => setMobileFamily(null)}
+                        className="-ml-1 flex items-center gap-1.5 rounded-full py-1.5 pr-3 text-[14px] font-medium text-ink-2 active:text-brand-navy-dark"
                       >
-                        <span className="font-heading text-[24px] font-semibold text-brand-navy-dark">
-                          {g.short} <span className="text-[13px] font-medium text-ink-3">{familyCount(i)}</span>
-                        </span>
-                        <ChevronDown className={`h-5 w-5 text-brand-navy-dark transition-transform ${isOpen ? "rotate-180" : ""}`} strokeWidth={1.6} />
+                        <ChevronLeft className="h-4 w-4" strokeWidth={2} /> Todas las familias
                       </button>
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.35, ease }}
-                            className="overflow-hidden"
-                          >
-                            <div className="grid grid-cols-2 gap-x-3 gap-y-4 pb-5">
-                              {g.slugs.map((slug) => (
-                                <CategoryCard key={slug} slug={slug} size="sm" onClick={() => setMenuOpen(false)} />
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </li>
-                  );
-                })}
-                {[
-                  { href: "/productos", label: "Todo el catálogo" },
-                  { href: "/nosotros", label: "Nosotros" },
-                  { href: "/contacto", label: "Contacto" },
-                ].map((l) => (
-                  <li key={l.href} className="border-b border-line">
-                    <Link href={l.href} onClick={() => setMenuOpen(false)} className="block py-4 font-heading text-[24px] font-semibold text-brand-navy-dark">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-lux btn-lux-dark mt-8 h-12 w-full">
-                Escríbenos por WhatsApp
-              </a>
+                      <h2 className="mt-3 font-heading text-[34px] font-semibold leading-none tracking-[-0.02em] text-brand-navy-dark">{CATEGORY_GROUPS[mobileFamily].name}</h2>
+                      <p className="mt-2 text-[14px] leading-snug text-ink-2">{CATEGORY_GROUPS[mobileFamily].blurb}</p>
+                      <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
+                        {CATEGORY_GROUPS[mobileFamily].slugs.map((slug, i) => {
+                          const cat = bySlug.get(slug);
+                          if (!cat) return null;
+                          const from = fromPrices[slug];
+                          return (
+                            <motion.li
+                              key={slug}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.4, delay: 0.06 + i * 0.04, ease }}
+                              className="border-b border-line"
+                            >
+                              <Link href={`/productos/${slug}`} onClick={() => setMenuOpen(false)} className="flex items-center gap-4 py-3">
+                                <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border border-line bg-white">
+                                  {images[slug] && <ProductShot src={images[slug]!} alt="" sizes="64px" pad="9%" maxScale={1} />}
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="block text-[16px] font-semibold leading-snug text-brand-navy-dark">{cat.name}</span>
+                                  <span className="block text-[12.5px] text-ink-3">
+                                    {cat.count} {cat.count === 1 ? "equipo" : "equipos"}
+                                    {from != null && <> · desde {cop(from)}</>}
+                                  </span>
+                                </span>
+                                <ChevronRight className="h-4 w-4 shrink-0 text-ink-3" strokeWidth={2} />
+                              </Link>
+                            </motion.li>
+                          );
+                        })}
+                      </ul>
+                      <Link
+                        href={`/productos#${CATEGORY_GROUPS[mobileFamily].slugs[0]}`}
+                        onClick={() => setMenuOpen(false)}
+                        className="btn-lux btn-lux-line mt-6 h-12 w-full"
+                      >
+                        Ver toda la familia
+                      </Link>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              {/* Contacto siempre a mano */}
+              <div className="mt-8 shrink-0 rounded-3xl bg-brand-navy-dark p-5 text-white">
+                {workshop && (
+                  <p className="flex items-center gap-2 text-[13px] text-white/80">
+                    <span className="relative flex h-2 w-2">
+                      {workshop.open && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-teal opacity-70" />}
+                      <span className={`relative inline-flex h-2 w-2 rounded-full ${workshop.open ? "bg-brand-teal" : "bg-white/40"}`} />
+                    </span>
+                    {workshop.text}
+                  </p>
+                )}
+                <p className="mt-2 font-heading text-[20px] font-semibold leading-tight">¿No sabes qué equipo necesitas?</p>
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center justify-center rounded-full bg-[#25D366] text-[14px] font-semibold text-white active:opacity-90">
+                    WhatsApp
+                  </a>
+                  <a href="tel:+573175882755" className="flex h-12 items-center justify-center rounded-full border border-white/25 text-[14px] font-semibold text-white active:bg-white/10">
+                    Llamar
+                  </a>
+                </div>
+              </div>
             </div>
           </motion.div>
         )}

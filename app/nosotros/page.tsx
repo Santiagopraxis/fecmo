@@ -26,12 +26,12 @@ export default function NosotrosPage() {
   return (
     <>
       <header className="relative isolate flex h-[100svh] min-h-[620px] items-end overflow-hidden text-white">
-        <RevealImage src="/editorial/equipo.jpg" alt="Equipo de Industrias FECMO" position="50% 35%" priority className="absolute inset-0 -z-20" parallax={8} />
+        <RevealImage src="/editorial/equipo.jpg" alt="Equipo de Industrias FECMO" position="50% 35%" priority quality={90} sizes="(max-width: 1024px) 200vw, 100vw" className="absolute inset-0 -z-20" parallax={8} />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark/90 via-brand-navy-dark/20 to-transparent" />
-        <div className="wrap w-full pb-14 sm:pb-20">
+        <div className="w-full px-5 pb-14 sm:px-8 sm:pb-16 lg:px-12">
           <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Nosotros" }]} light />
-          <p className="lbl mt-8 text-white/70">Industrias FECMO · Armenia, Quindío</p>
-          <LineReveal as="h1" immediate delay={0.45} lines={["Nuestra mayor", "fortaleza es", "nuestra gente."]} className="t-giant mt-4 text-white" />
+          <p className="lbl mt-6 text-white/75">Industrias FECMO · Armenia, Quindío</p>
+          <LineReveal as="h1" immediate delay={0.45} lines={["Nuestra mayor", "fortaleza es", "nuestra gente."]} className="t-giant t-photo mt-3 max-w-[14ch] text-white" />
         </div>
       </header>
 
@@ -47,8 +47,8 @@ export default function NosotrosPage() {
 
       {/* Dos fotos grandes lado a lado */}
       <section className="grid grid-cols-1 gap-1 md:grid-cols-2">
-        <RevealImage src="/editorial/horno-detalle.jpg" sizes="(max-width: 768px) 100vw, 50vw" className="relative h-[80svh] min-h-[480px]" from="left" />
-        <RevealImage src="/editorial/panaderia.jpg" sizes="(max-width: 768px) 100vw, 50vw" className="relative h-[80svh] min-h-[480px]" from="right" />
+        <RevealImage src="/editorial/horno-detalle.jpg" sizes="(max-width: 768px) 200vw, 80vw" className="relative h-[80svh] min-h-[480px]" from="left" />
+        <RevealImage src="/editorial/panaderia.jpg" sizes="(max-width: 768px) 200vw, 80vw" className="relative h-[80svh] min-h-[480px]" from="right" />
       </section>
 
       <section className="py-24 sm:py-32">
@@ -56,7 +56,7 @@ export default function NosotrosPage() {
           {VALUES.map((v, i) => (
             <Reveal key={v.title} delay={i * 0.07} className="border-t border-brand-navy-dark pt-6">
               <p className="lbl text-ink-3">{v.n}</p>
-              <h3 className="mt-6 font-heading text-[clamp(1.5rem,2vw,1.9rem)] font-semibold leading-tight text-brand-navy-dark">{v.title}</h3>
+              <h2 className="mt-6 font-heading text-[clamp(1.5rem,2vw,1.9rem)] font-semibold leading-tight text-brand-navy-dark">{v.title}</h2>
               <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{v.text}</p>
             </Reveal>
           ))}
@@ -76,7 +76,7 @@ export default function NosotrosPage() {
         <div className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-1 overflow-x-auto">
           {TEAM.map((file, i) => (
             <Reveal key={file} delay={Math.min(i, 5) * 0.06} y={40} className="relative aspect-[3/4] w-[70vw] shrink-0 snap-start overflow-hidden sm:w-[32vw] lg:w-[24vw]">
-              <Image src={`/team/${file}`} alt="Integrante del equipo FECMO" fill sizes="(max-width: 640px) 70vw, 24vw" className="object-cover transition-transform duration-[1.2s] ease-out-quint hover:scale-[1.04]" />
+              <Image src={`/team/${file}`} alt="Integrante del equipo FECMO" fill sizes="(max-width: 640px) 94vw, (max-width: 1024px) 43vw, 32vw" className="object-cover transition-transform duration-[1.2s] ease-out-quint hover:scale-[1.04]" />
             </Reveal>
           ))}
         </div>

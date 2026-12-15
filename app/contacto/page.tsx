@@ -22,7 +22,7 @@ export default function ContactoPage() {
     <div className="grid grid-cols-1 lg:grid-cols-2">
       {/* Foto fija a la izquierda */}
       <div className="relative h-[60svh] lg:sticky lg:top-0 lg:h-screen">
-        <RevealImage src="/editorial/estudio.jpg" alt="Horno panadero FECMO" priority sizes="(max-width: 1024px) 100vw, 50vw" className="absolute inset-0" from="left" parallax={0} />
+        <RevealImage src="/editorial/estudio.jpg" alt="Horno panadero FECMO" priority sizes="(max-width: 1024px) 220vw, 90vw" className="absolute inset-0" from="left" parallax={0} />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/70 via-transparent to-transparent" />
         <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-10">
           <p className="lbl text-white/70">WhatsApp</p>

@@ -60,7 +60,15 @@ export function Hero() {
   const [dir, setDir] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
   const [tick, setTick] = useState(0); // reinicia la barra de avance
+  const [warm, setWarm] = useState(false); // precarga de las otras fotos, después de la primera
+  // La primera foto entra con CSS (se ve aunque el JavaScript no haya cargado): mejora mucho la carga en celular.
+  const first = prev === null;
   const startX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => setWarm(true), 2500);
+    return () => clearTimeout(t);
+  }, []);
 
   const go = useCallback((next: number, d?: 1 | -1) => {
     setIndex((cur) => {
@@ -117,18 +125,20 @@ export function Hero() {
         if (e.key === "ArrowLeft") back();
       }}
     >
-      {/* Precarga */}
-      <div aria-hidden="true" className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">
-        {SLIDES.map((s) => (
-          <Image key={s.src} src={s.src} alt="" width={1600} height={900} priority sizes="100vw" />
-        ))}
-      </div>
+      {/* Precarga de las demás fotos, en segundo plano y cuando la primera ya se ve */}
+      {warm && (
+        <div aria-hidden="true" className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">
+          {SLIDES.slice(1).map((s) => (
+            <Image key={s.src} src={s.src} alt="" width={1600} height={900} fetchPriority="low" sizes="(orientation: portrait) 220vw, 100vw" />
+          ))}
+        </div>
+      )}
 
       {/* Fotos */}
       <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { y: imgY }}>
         {prev !== null && prev !== index && (
           <div className="absolute inset-0">
-            <Image src={SLIDES[prev].src} alt="" fill sizes="100vw" className="scale-[1.08] object-cover" style={{ objectPosition: SLIDES[prev].pos }} />
+            <Image src={SLIDES[prev].src} alt="" fill sizes="(orientation: portrait) 220vw, 100vw" className="scale-[1.08] object-cover" style={{ objectPosition: SLIDES[prev].pos }} />
           </div>
         )}
         <motion.div
@@ -144,7 +154,7 @@ export function Hero() {
             transition={{ duration: DURATION + 1.5, ease: [0.16, 1, 0.3, 1] }}
             className="absolute inset-0"
           >
-            <Image src={slide.src} alt={slide.label} fill priority={index === 0} sizes="100vw" className="object-cover" style={{ objectPosition: slide.pos }} />
+            <Image src={slide.src} alt={slide.label} fill priority={index === 0} sizes="(orientation: portrait) 220vw, 100vw" className="object-cover" style={{ objectPosition: slide.pos }} />
           </motion.div>
         </motion.div>
       </motion.div>
@@ -157,7 +167,13 @@ export function Hero() {
           <AnimatePresence mode="wait">
             <motion.div key={slide.label} exit={{ opacity: 0, y: -16, transition: { duration: 0.35 } }}>
               <div className="overflow-hidden">
-                <motion.p initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.35, ease }} className="lbl text-white/75">
+                <motion.p
+                  initial={first ? false : { y: "110%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.35, ease }}
+                  className={`lbl text-white/75 ${first ? "hero-rise" : ""}`}
+                  style={first ? { animationDelay: "0.1s" } : undefined}
+                >
                   {String(index + 1).padStart(2, "0")} — {slide.label}
                 </motion.p>
               </div>
@@ -165,8 +181,9 @@ export function Hero() {
                 {slide.title.map((line, i) => (
                   <span key={line} className="block overflow-x-visible overflow-y-clip pb-[0.05em]">
                     <motion.span
-                      className="block"
-                      initial={{ y: "110%" }}
+                      className={`block ${first ? "hero-rise" : ""}`}
+                      style={first ? { animationDelay: `${0.15 + i * 0.08}s` } : undefined}
+                      initial={first ? false : { y: "110%" }}
                       animate={{ y: 0 }}
                       transition={{ duration: 1.1, delay: 0.45 + i * 0.1, ease }}
                     >
@@ -176,10 +193,11 @@ export function Hero() {
                 ))}
               </h1>
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
+                initial={first ? false : { opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.75, ease }}
-                className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8"
+                className={`mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8 ${first ? "hero-fade" : ""}`}
+                style={first ? { animationDelay: "0.35s" } : undefined}
               >
                 <p className="max-w-[34ch] text-[15px] leading-snug text-white/80">{slide.text}</p>
                 <Link href={slide.href} className="btn-lux btn-lux-white self-start sm:self-auto" onPointerDown={(e) => e.stopPropagation()}>
@@ -193,7 +211,7 @@ export function Hero() {
 
       {/* Pestañas con avance + flechas */}
       <div className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-brand-navy-dark/20 backdrop-blur-md">
-        <div className="flex items-stretch px-5 pr-20 sm:px-8 sm:pr-40 lg:px-12 lg:pr-40">
+        <div className="flex items-stretch px-5 pr-20 sm:px-8 sm:pr-24 lg:px-12 lg:pr-24">
           <div className="grid flex-1 grid-cols-4">
             {SLIDES.map((s, i) => (
               <button
@@ -201,7 +219,7 @@ export function Hero() {
                 type="button"
                 onClick={() => go(i)}
                 onPointerDown={(e) => e.stopPropagation()}
-                aria-label={`Ver ${s.label}`}
+                aria-label={`${String(i + 1).padStart(2, "0")} ${s.label}`}
                 aria-current={i === index}
                 className="group relative py-5 pr-4 text-left sm:py-6"
               >
@@ -217,7 +235,7 @@ export function Hero() {
                 )}
                 <span className={`lbl block transition-colors ${i === index ? "text-white" : "text-white/45 group-hover:text-white/80"}`}>
                   {String(i + 1).padStart(2, "0")}
-                  <span className="ml-3 hidden md:inline">{s.label}</span>
+                  <span className="ml-3 hidden xl:inline">{s.label}</span>
                 </span>
               </button>
             ))}

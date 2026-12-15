@@ -55,6 +55,7 @@ export function RevealImage({
   priority = false,
   parallax = 8,
   from = "bottom",
+  quality = 75,
 }: {
   src: string;
   alt?: string;
@@ -64,6 +65,8 @@ export function RevealImage({
   priority?: boolean;
   parallax?: number;
   from?: "bottom" | "left" | "right";
+  /** 90 para fotos de personas o con detalle fino; 75 por defecto. */
+  quality?: 75 | 90;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -75,20 +78,20 @@ export function RevealImage({
     <motion.div
       ref={ref}
       className={`overflow-hidden ${className}`}
-      initial={reduce ? false : { clipPath: hidden }}
+      initial={reduce || priority ? false : { clipPath: hidden }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={{ once: true, margin: "0px 0px -5% 0px" }}
       transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1] }}
     >
       <motion.div
-        className="absolute inset-x-0 -inset-y-[12%]"
+        className={parallax ? "absolute inset-x-0 -inset-y-[12%]" : "absolute inset-0"}
         style={reduce ? undefined : { y }}
-        initial={reduce ? false : { scale: 1.18 }}
+        initial={reduce || priority ? false : { scale: 1.18 }}
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1.8, ease }}
       >
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: position }} />
+        <Image src={src} alt={alt} fill sizes={sizes} quality={quality} priority={priority} className="object-cover" style={{ objectPosition: position }} />
       </motion.div>
     </motion.div>
   );

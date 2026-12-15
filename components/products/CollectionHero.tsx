@@ -26,14 +26,14 @@ export function CollectionHero({
   if (image) {
     return (
       <header className="relative isolate flex h-[82svh] min-h-[560px] items-end overflow-hidden text-white">
-        <RevealImage src={image} priority className="absolute inset-0 -z-20" parallax={8} />
+        <RevealImage src={image} sizes="(orientation: portrait) 220vw, 100vw" priority className="absolute inset-0 -z-20" parallax={8} />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark/90 via-brand-navy-dark/25 to-brand-navy-dark/20" />
-        <div className="wrap w-full pb-12 sm:pb-16">
+        <div className="w-full px-5 pb-14 sm:px-8 sm:pb-16 lg:px-12">
           <Breadcrumbs items={crumbs} light />
-          <p className="lbl mt-8 text-white/70">{label}</p>
-          <LineReveal as="h1" immediate delay={0.4} lines={[title]} className="t-giant t-fit mt-3 text-white" style={fit} />
+          <p className="lbl mt-6 text-white/75">{label}</p>
+          <LineReveal as="h1" immediate delay={0.4} lines={[title]} className="t-giant t-photo t-fit mt-3 text-white" style={fit} />
           <Reveal delay={0.3} y={14}>
-            <p className="mt-5 max-w-lg text-[16.5px] leading-relaxed text-white/80">{lead}</p>
+            <p className="mt-4 max-w-[40ch] text-[15px] leading-snug text-white/80">{lead}</p>
           </Reveal>
         </div>
       </header>
