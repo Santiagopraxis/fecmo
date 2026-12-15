@@ -1,8 +1,11 @@
 "use client";
 
+import type React from "react";
+
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -13,9 +16,11 @@ export function LineReveal({
   as = "h2",
   delay = 0,
   immediate = false,
+  style,
 }: {
   lines: string[];
   className?: string;
+  style?: React.CSSProperties;
   as?: "h1" | "h2" | "p";
   delay?: number;
   immediate?: boolean;
@@ -23,9 +28,9 @@ export function LineReveal({
   const reduce = useReducedMotion();
   const Tag = motion[as];
   return (
-    <Tag className={className} aria-label={lines.join(" ")}>
+    <Tag className={className} style={style} aria-label={lines.join(" ")}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.08em]" aria-hidden="true">
+        <span key={i} className="block overflow-x-visible overflow-y-clip pb-[0.08em]" aria-hidden="true">
           <motion.span
             className="block"
             initial={reduce ? false : { y: "105%" }}

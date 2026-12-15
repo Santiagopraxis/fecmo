@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Transición entre páginas: una cortina navy que sube y descubre la página nueva. */
 export default function Template({ children }: { children: React.ReactNode }) {

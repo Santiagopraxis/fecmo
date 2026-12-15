@@ -50,7 +50,12 @@ export function prettySpec(raw: string): string {
   const fixed = lower
     .replace(/\b(hr|fp|tk|v|hp|btu)\b/g, (m) => m.toUpperCase())
     .replace(/(\d)\s?cm\b/g, "$1 cm")
-    .replace(/(\d)\s?kg\b/g, "$1 kg");
+    .replace(/(\d)\s?kg\b/g, "$1 kg")
+    // erratas del catálogo: "acero en acero inoxidable", "inoxidable430", "cal.18"
+    .replace(/\bacero en acero\b/g, "acero")
+    .replace(/([a-záéíóúñ]{4,})(\d)/g, "$1 $2")
+    .replace(/\bcal\.(\d)/g, "cal. $1")
+    .replace(/\s{2,}/g, " ");
   return fixed.charAt(0).toLocaleUpperCase("es-CO") + fixed.slice(1);
 }
 

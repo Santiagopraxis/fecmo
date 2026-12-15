@@ -41,10 +41,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         crumbs={[
           { label: "Inicio", href: "/" },
           { label: "Catálogo", href: "/productos" },
-          ...(group ? [{ label: group.name, href: `/productos#${group.slugs[0]}` }] : []),
+          ...(group && group.name !== category.name ? [{ label: group.name, href: `/productos#${group.slugs[0]}` }] : []),
           { label: category.name },
         ]}
-        label={group ? group.name : "Catálogo"}
+        label={group && group.name !== category.name ? group.name : "Catálogo FECMO"}
         title={category.name}
         lead={lead}
         image={CATEGORY_BANNERS[categoria]}

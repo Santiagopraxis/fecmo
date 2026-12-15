@@ -3,7 +3,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 export type GalleryItem = { href: string; title: string; meta?: string; image: string; contain?: boolean };
 
@@ -47,8 +48,8 @@ export function HorizontalGallery({ label, title, items }: { label: string; titl
   return (
     <>
       {/* Escritorio: fijada y desplazándose de lado */}
-      <section ref={ref} className="relative hidden bg-paper-2 lg:block" style={{ height: reduce ? "auto" : `${items.length * 38}vh` }}>
-        <div className={reduce ? "py-24" : "sticky top-0 flex h-screen flex-col justify-center overflow-hidden"}>
+      <section ref={ref} className="relative hidden overflow-x-clip bg-paper-2 lg:block" style={{ height: reduce ? "auto" : `${items.length * 38}vh` }}>
+        <div className={reduce ? "overflow-x-auto py-24" : "sticky top-0 flex h-screen flex-col justify-center overflow-hidden"}>
           <div className="wrap flex items-end justify-between gap-8">
             <div>
               <p className="lbl text-ink-3">{label}</p>

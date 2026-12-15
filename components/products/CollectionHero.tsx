@@ -1,3 +1,4 @@
+import type React from "react";
 import { ProductShot } from "@/components/products/ProductShot";
 import { Breadcrumbs, type Crumb } from "@/components/site/PageIntro";
 import { LineReveal, RevealImage } from "@/components/site/Motion";
@@ -19,6 +20,9 @@ export function CollectionHero({
   image?: string;
   productImage?: string | null;
 }) {
+  const chars = Math.max(...title.split(/\s+/).map((w) => w.length));
+  const fit = { "--chars": chars } as React.CSSProperties;
+
   if (image) {
     return (
       <header className="relative isolate flex h-[82svh] min-h-[560px] items-end overflow-hidden text-white">
@@ -27,7 +31,7 @@ export function CollectionHero({
         <div className="wrap w-full pb-12 sm:pb-16">
           <Breadcrumbs items={crumbs} light />
           <p className="lbl mt-8 text-white/70">{label}</p>
-          <LineReveal as="h1" immediate delay={0.4} lines={[title]} className="t-giant mt-3 text-white" />
+          <LineReveal as="h1" immediate delay={0.4} lines={[title]} className="t-giant t-fit mt-3 text-white" style={fit} />
           <Reveal delay={0.3} y={14}>
             <p className="mt-5 max-w-lg text-[16.5px] leading-relaxed text-white/80">{lead}</p>
           </Reveal>
@@ -42,7 +46,7 @@ export function CollectionHero({
         <div className="lg:col-span-6 lg:pb-10">
           <Breadcrumbs items={crumbs} />
           <p className="lbl mt-10 text-ink-3">{label}</p>
-          <LineReveal as="h1" immediate delay={0.4} lines={[title]} className="t-giant mt-3 text-brand-navy-dark" />
+          <LineReveal as="h1" immediate delay={0.4} lines={[title]} className="t-giant t-fit t-fit-half mt-3 text-brand-navy-dark" style={fit} />
           <Reveal delay={0.3} y={14}>
             <p className="mt-5 max-w-md text-[16.5px] leading-relaxed text-ink-2">{lead}</p>
           </Reveal>

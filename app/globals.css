@@ -227,6 +227,18 @@
     font-size: clamp(3rem, 8.5vw, 9rem);
     line-height: 0.92;
   }
+  /* Título que nunca se corta: el tamaño baja si la palabra más larga (--chars) no cabe en la columna */
+  .t-fit {
+    --fit-w: calc(100vw - 2.5rem);
+    font-size: min(clamp(3rem, 8.5vw, 9rem), calc(var(--fit-w) / (var(--chars, 8) * 0.62)));
+  }
+  @media (min-width: 640px) {
+    .t-fit { --fit-w: calc(100vw - 4rem); }
+  }
+  @media (min-width: 1024px) {
+    .t-fit { --fit-w: calc(min(100vw, 1280px) - 5rem); }
+    .t-fit.t-fit-half { --fit-w: calc((min(100vw, 1280px) - 7.5rem) / 2); }
+  }
   .t-big {
     @apply font-heading font-semibold tracking-[-0.025em];
     font-size: clamp(2.5rem, 5.2vw, 5.25rem);

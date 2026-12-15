@@ -39,7 +39,7 @@ export function LuxGrid({
 
   return (
     <div>
-      {tabs && tabs.length > 0 && (
+      {tabs && tabs.length > 1 && (
         <div className="wrap">
           <nav className="no-scrollbar -mx-5 flex gap-7 overflow-x-auto px-5 py-5 sm:mx-0 sm:px-0" aria-label="Categorías">
             {tabs.map((t) => (

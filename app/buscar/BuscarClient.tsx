@@ -43,7 +43,7 @@ export default function BuscarClient() {
       <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Buscar" }]} />
 
       <div className="mt-10 sm:mt-14">
-        <p className="lbl text-ink-3">Buscar en el catálogo</p>
+        <h1 className="lbl text-ink-3">Buscar en el catálogo</h1>
         <form
           onSubmit={(e) => {
             e.preventDefault();

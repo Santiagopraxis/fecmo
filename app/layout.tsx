@@ -6,6 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloatButton } from "@/components/site/WhatsAppFloatButton";
 import { Toaster } from "@/components/ui/sonner";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { MotionProvider } from "@/components/site/MotionProvider";
 import { getAllCategories, getCategoryFromPrice, getCategoryImage } from "@/lib/products";
 
 const spartan = League_Spartan({
@@ -50,9 +51,11 @@ export default function RootLayout({
     <html lang="es" className={`${spartan.variable} ${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <SmoothScroll />
-        <Header categories={categories} images={images} fromPrices={fromPrices} />
-        <main className="flex-1">{children}</main>
-        <Footer categories={categories} />
+        <MotionProvider>
+          <Header categories={categories} images={images} fromPrices={fromPrices} />
+          <main className="flex-1">{children}</main>
+          <Footer categories={categories} />
+        </MotionProvider>
         <WhatsAppFloatButton />
         <Toaster position="bottom-center" />
       </body>
