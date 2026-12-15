@@ -192,7 +192,7 @@ export function Hero() {
 
       {/* Pestañas con avance + flechas */}
       <div className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-brand-navy-dark/20 backdrop-blur-md">
-        <div className="wrap flex items-stretch">
+        <div className="wrap flex items-stretch sm:pr-40">
           <div className="grid flex-1 grid-cols-4">
             {SLIDES.map((s, i) => (
               <button

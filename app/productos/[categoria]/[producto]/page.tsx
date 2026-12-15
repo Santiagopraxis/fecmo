@@ -6,7 +6,7 @@ import { getAllProducts, getProduct, getProductsByCategory, formatCOP } from "@/
 import { prettyLabel, prettySpec, prettyTitle, productSubtitle } from "@/lib/format";
 import { ProductGallery } from "@/components/products/ProductGallery";
 import { AddToCartPanel } from "@/components/products/AddToCartPanel";
-import Image from "next/image";
+import { ProductShot } from "@/components/products/ProductShot";
 import { ProductTile, TileGrid } from "@/components/products/ProductTile";
 import { FullBleed } from "@/components/site/FullBleed";
 import { Reveal } from "@/components/site/Reveal";
@@ -90,9 +90,9 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
           </div>
           <div className="hidden gap-px bg-line lg:grid">
             {(product.images.length ? product.images : [""]).map((src, i) => (
-              <Reveal key={`${src}-${i}`} y={0} className="relative h-[100svh] min-h-[640px] bg-white">
+              <Reveal key={`${src}-${i}`} y={0} className="relative h-[88svh] min-h-[600px] bg-white">
                 {src ? (
-                  <Image src={src} alt={i === 0 ? title : ""} fill priority={i === 0} sizes="58vw" className="object-contain p-[9%]" />
+                  <ProductShot src={src} alt={i === 0 ? title : ""} priority={i === 0} sizes="58vw" pad="8%" maxScale={1.5} />
                 ) : (
                   <span className="absolute inset-0 flex items-center justify-center text-ink-3">Sin imagen</span>
                 )}

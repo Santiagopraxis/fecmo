@@ -1,6 +1,7 @@
 import productsData from "@/data/products.json";
 import categoriesData from "@/data/categories.json";
 import type { Product, Category } from "@/lib/types";
+import { imageQuality } from "@/lib/images";
 
 const products = productsData as unknown as Product[];
 const categories = categoriesData as unknown as Category[];
@@ -29,9 +30,17 @@ export function getProductById(id: string): Product | undefined {
   return products.find((p) => p.id === id);
 }
 
+/** La foto de mejor resolución de la categoría (para portadas y menús, donde se ve en grande). */
 export function getCategoryImage(categorySlug: string): string | null {
-  const product = products.find((p) => p.categorySlug === categorySlug && p.images.length > 0);
-  return product?.images[0] ?? null;
+  const candidates = products.filter((p) => p.categorySlug === categorySlug && p.images.length > 0);
+  const best = [...candidates].sort((a, b) => imageQuality(b.images[0]) - imageQuality(a.images[0]))[0];
+  return best?.images[0] ?? null;
+}
+
+/** Precio más bajo de la categoría, para mostrar "desde". */
+export function getCategoryFromPrice(categorySlug: string): number | null {
+  const prices = products.filter((p) => p.categorySlug === categorySlug && p.price != null).map((p) => p.price as number);
+  return prices.length ? Math.min(...prices) : null;
 }
 
 export function getFeaturedProducts(count = 8): Product[] {
@@ -58,8 +67,11 @@ export function formatCOP(value: number | null | undefined): string {
 export function getShowcaseProducts(categorySlugs: string[], count = 8): Product[] {
   const picked: Product[] = [];
   for (const slug of categorySlugs) {
-    const inCat = products.filter((p) => p.categorySlug === slug && p.images.length > 0);
-    const best = inCat.find((p) => p.price != null) ?? inCat[0];
+    // Con precio y con la foto de mejor resolución: la vitrina se ve en grande.
+    const inCat = products
+      .filter((p) => p.categorySlug === slug && p.images.length > 0)
+      .sort((a, b) => Number(b.price != null) - Number(a.price != null) || imageQuality(b.images[0]) - imageQuality(a.images[0]));
+    const best = inCat[0];
     if (best) picked.push(best);
     if (picked.length >= count) break;
   }
@@ -67,9 +79,6 @@ export function getShowcaseProducts(categorySlugs: string[], count = 8): Product
 }
 
 export function getGroupImage(slugs: string[]): string | null {
-  for (const slug of slugs) {
-    const img = getCategoryImage(slug);
-    if (img) return img;
-  }
-  return null;
+  const imgs = slugs.map((s) => getCategoryImage(s)).filter((x): x is string => Boolean(x));
+  return imgs.sort((a, b) => imageQuality(b) - imageQuality(a))[0] ?? null;
 }

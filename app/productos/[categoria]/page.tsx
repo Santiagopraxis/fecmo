@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllCategories, getCategory, getProductsByCategory } from "@/lib/products";
+import { getAllCategories, getCategory, getCategoryImage, getProductsByCategory } from "@/lib/products";
 import { CATEGORY_GROUPS } from "@/lib/category-groups";
 import { CollectionHero } from "@/components/products/CollectionHero";
 import { LuxGrid } from "@/components/products/LuxGrid";
@@ -41,16 +41,18 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         crumbs={[
           { label: "Inicio", href: "/" },
           { label: "Catálogo", href: "/productos" },
+          ...(group ? [{ label: group.name, href: `/productos#${group.slugs[0]}` }] : []),
           { label: category.name },
         ]}
         label={group ? group.name : "Catálogo"}
         title={category.name}
         lead={lead}
         image={CATEGORY_BANNERS[categoria]}
-        productImage={products[0]?.images[0]}
+        productImage={getCategoryImage(categoria)}
       />
       <div className="pb-24">
         <LuxGrid
+          showCategory={false}
           products={products}
           tabs={siblings.map((c) => ({ href: `/productos/${c.slug}`, label: `${c.name} · ${c.count}`, active: c.slug === categoria }))}
         />

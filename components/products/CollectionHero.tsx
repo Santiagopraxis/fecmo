@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProductShot } from "@/components/products/ProductShot";
 import { Breadcrumbs, type Crumb } from "@/components/site/PageIntro";
 import { LineReveal, RevealImage } from "@/components/site/Motion";
 import { Reveal } from "@/components/site/Reveal";
@@ -48,8 +48,8 @@ export function CollectionHero({
           </Reveal>
         </div>
         {productImage && (
-          <Reveal delay={0.35} y={40} className="relative aspect-square w-full lg:col-span-6">
-            <Image src={productImage} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain" />
+          <Reveal delay={0.35} y={40} className="relative aspect-[4/3] w-full lg:col-span-6">
+            <ProductShot src={productImage} alt="" priority sizes="(max-width: 1024px) 100vw, 50vw" pad="4%" maxScale={1.25} />
           </Reveal>
         )}
       </div>

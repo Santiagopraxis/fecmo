@@ -26,6 +26,7 @@ const BROWSE = [
 export default function Home() {
   const categories = getAllCategories();
   const bySlug = new Map(categories.map((c) => [c.slug, c]));
+  const total = categories.reduce((s, c) => s + c.count, 0);
   const showcase = getShowcaseProducts(SHOWCASE, 8);
   const bakery = BAKERY.flatMap((s) => getProductsByCategory(s)).filter((p) => p.images.length > 0).slice(0, 4);
   const gallery = BROWSE.flatMap((slug) => {
@@ -99,8 +100,8 @@ export default function Home() {
             />
             <Reveal delay={0.1} className="mt-12 grid grid-cols-2 gap-8 border-t border-white/15 pt-8 sm:grid-cols-4">
               {[
-                ["88", "equipos en catálogo"],
-                ["24", "categorías"],
+                [String(total), "equipos en catálogo"],
+                [String(categories.length), "categorías"],
                 ["100%", "fabricación propia"],
                 ["COL", "envíos a todo el país"],
               ].map(([n, t]) => (

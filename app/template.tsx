@@ -13,7 +13,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
           className="pointer-events-none fixed inset-0 z-[80] bg-brand-navy-dark"
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           animate={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.05 }}
+          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1], delay: 0.02 }}
         />
       )}
       {children}

@@ -17,7 +17,17 @@ const SORT_LABELS: Record<SortKey, string> = {
 export type Tab = { href: string; label: string; active?: boolean };
 
 /** Barra de pestañas tipo casa de lujo + orden + rejilla de borde a borde. */
-export function LuxGrid({ products, tabs, emptyText = "No hay productos en esta categoría todavía." }: { products: Product[]; tabs?: Tab[]; emptyText?: string }) {
+export function LuxGrid({
+  products,
+  tabs,
+  showCategory = true,
+  emptyText = "No hay productos en esta categoría todavía.",
+}: {
+  products: Product[];
+  tabs?: Tab[];
+  showCategory?: boolean;
+  emptyText?: string;
+}) {
   const [sort, setSort] = useState<SortKey>("relevancia");
   const sorted = useMemo(() => {
     const list = [...products];
@@ -71,7 +81,7 @@ export function LuxGrid({ products, tabs, emptyText = "No hay productos en esta 
       ) : (
         <TileGrid>
           {sorted.map((p, i) => (
-            <ProductTile key={p.id} product={p} priority={i < 4} tall />
+            <ProductTile key={p.id} product={p} priority={i < 4} tall showCategory={showCategory} />
           ))}
         </TileGrid>
       )}

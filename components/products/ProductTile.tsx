@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { ProductShot } from "@/components/products/ProductShot";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
 import type { Product } from "@/lib/types";
@@ -10,7 +10,17 @@ import { prettyTitle, productHref, productSubtitle } from "@/lib/format";
 import { useCartStore } from "@/lib/cart-store";
 
 /** Producto a lo Gucci: foto grande sobre blanco, sin tarjeta; la segunda foto aparece al pasar el mouse. */
-export function ProductTile({ product, priority = false, tall = false }: { product: Product; priority?: boolean; tall?: boolean }) {
+export function ProductTile({
+  product,
+  priority = false,
+  tall = false,
+  showCategory = true,
+}: {
+  product: Product;
+  priority?: boolean;
+  tall?: boolean;
+  showCategory?: boolean;
+}) {
   const addItem = useCartStore((s) => s.addItem);
   const href = productHref(product);
   const title = prettyTitle(product.title);
@@ -21,25 +31,23 @@ export function ProductTile({ product, priority = false, tall = false }: { produ
     <article className="group relative flex h-full flex-col bg-white">
       <Link href={href} className={`relative block overflow-hidden bg-white ${tall ? "aspect-[4/5]" : "aspect-square"}`} aria-label={title}>
         {a && (
-          <Image
+          <ProductShot
             src={a}
             alt={title}
-            fill
             priority={priority}
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className={`object-contain p-[11%] transition-[transform,opacity] duration-[900ms] ease-out-quint group-hover:scale-[1.05] ${b ? "group-hover:opacity-0" : ""}`}
+            className={`transition-[transform,opacity] duration-[900ms] ease-out-quint group-hover:scale-[1.04] ${b ? "group-hover:opacity-0" : ""}`}
           />
         )}
         {b && (
-          <Image
+          <ProductShot
             src={b}
             alt=""
-            fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="scale-[1.04] object-contain p-[11%] opacity-0 transition-[transform,opacity] duration-[900ms] ease-out-quint group-hover:scale-100 group-hover:opacity-100"
+            className="scale-[1.03] opacity-0 transition-[transform,opacity] duration-[900ms] ease-out-quint group-hover:scale-100 group-hover:opacity-100"
           />
         )}
-        <span className="lbl absolute left-4 top-4 text-[10.5px] text-ink-3">{product.category}</span>
+        {showCategory && <span className="lbl absolute left-4 top-4 text-[10.5px] text-ink-3">{product.category}</span>}
       </Link>
       <div className="flex items-start justify-between gap-3 px-4 pb-6 pt-1 sm:px-5">
         <Link href={href} className="min-w-0">

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ProductShot } from "@/components/products/ProductShot";
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -39,13 +40,13 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
           <div className="flex">
             {images.map((src, i) => (
               <div key={src} className="relative aspect-square min-w-0 flex-[0_0_100%] bg-white">
-                <Image
+                <ProductShot
                   src={src}
                   alt={`${title} — imagen ${i + 1}`}
-                  fill
                   priority={i === 0}
                   sizes="(max-width: 1024px) 100vw, 55vw"
-                  className="object-contain p-[9%]"
+                  pad="8%"
+                  maxScale={1.5}
                 />
               </div>
             ))}

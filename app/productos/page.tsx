@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getAllCategories, getProductsByCategory } from "@/lib/products";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { formatCOP, getAllCategories, getCategoryFromPrice, getCategoryImage } from "@/lib/products";
 import { CATEGORY_GROUPS } from "@/lib/category-groups";
 import { CollectionHero } from "@/components/products/CollectionHero";
-import { ProductTile, TileGrid } from "@/components/products/ProductTile";
+import { ProductShot } from "@/components/products/ProductShot";
 import { LineReveal } from "@/components/site/Motion";
+import { Reveal } from "@/components/site/Reveal";
 import { SearchTrigger } from "@/components/search/SearchTrigger";
 
 export const metadata: Metadata = {
   title: "Catálogo de productos",
   description:
-    "Todo el catálogo de maquinaria industrial de Industrias FECMO: hornos, freidoras, molinos, túneles para arepas, estufas, fogones de leña y más.",
+    "Todo el catálogo de maquinaria industrial de Industrias FECMO por familias: hornos, cocción y fritura, procesamiento, panadería, utensilios e importados.",
 };
 
+/** Catálogo por familias: primero eliges qué tipo de equipo buscas, después ves los productos de esa categoría. */
 export default function ProductosPage() {
   const categories = getAllCategories();
   const bySlug = new Map(categories.map((c) => [c.slug, c]));
@@ -22,19 +26,23 @@ export default function ProductosPage() {
     <>
       <CollectionHero
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Catálogo" }]}
-        label={`${total} equipos · ${categories.length} categorías`}
+        label={`${total} equipos · ${CATEGORY_GROUPS.length} familias`}
         title="Todos los equipos"
-        lead="Hornos, arepas, asaderos, cocción, procesamiento y panadería. Todo fabricado en acero en nuestro taller de Armenia."
+        lead="Elige una familia y luego la categoría. Si ya sabes qué buscas, usa el buscador."
         image="/editorial/horno-detalle.jpg"
       />
 
-      {/* Familias + buscador */}
+      {/* Familias fijas arriba + buscador */}
       <div className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur-md">
-        <div className="wrap flex items-center justify-between gap-6 py-4">
-          <nav className="no-scrollbar -mx-5 flex gap-7 overflow-x-auto px-5 sm:mx-0 sm:px-0" aria-label="Familias">
+        <div className="wrap flex items-center justify-between gap-6 py-3.5">
+          <nav className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:px-0" aria-label="Familias">
             {CATEGORY_GROUPS.map((g) => (
-              <a key={g.name} href={`#${g.slugs[0]}`} className="lbl shrink-0 text-ink-2 transition-colors hover:text-brand-navy-dark">
-                {g.name}
+              <a
+                key={g.name}
+                href={`#${g.slugs[0]}`}
+                className="shrink-0 rounded-full border border-line px-4 py-2 text-[13.5px] text-brand-navy-dark transition-colors hover:border-brand-navy-dark"
+              >
+                {g.short}
               </a>
             ))}
           </nav>
@@ -44,31 +52,62 @@ export default function ProductosPage() {
         </div>
       </div>
 
-      <div className="pb-16">
+      <div className="pb-24">
         {CATEGORY_GROUPS.map((group) => {
           const cats = group.slugs.map((s) => bySlug.get(s)).filter((c): c is NonNullable<typeof c> => Boolean(c));
-          const products = group.slugs.flatMap((s) => getProductsByCategory(s));
-          if (products.length === 0) return null;
+          const count = cats.reduce((s, c) => s + c.count, 0);
+          if (count === 0) return null;
           return (
-            <section key={group.name} id={group.slugs[0]} className="scroll-mt-40 pt-20 sm:pt-28">
-              <div className="wrap mb-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-                <div className="lg:col-span-7">
-                  <p className="lbl text-ink-3">{products.length} equipos</p>
-                  <LineReveal lines={[group.name]} className="t-big mt-3 text-brand-navy-dark" />
+            <section key={group.name} id={group.slugs[0]} className="scroll-mt-24 pt-20 sm:pt-24">
+              <div className="wrap grid grid-cols-1 gap-8 lg:grid-cols-12">
+                {/* Encabezado de la familia con su foto */}
+                <div className="lg:col-span-4">
+                  <div className="lg:sticky lg:top-28">
+                    <p className="lbl text-ink-3">{count} equipos</p>
+                    <LineReveal lines={[group.name]} className="t-sec mt-3 text-brand-navy-dark" />
+                    <p className="mt-3 max-w-sm text-[15.5px] leading-relaxed text-ink-2">{group.blurb}</p>
+                    {group.image && (
+                      <Reveal className="relative mt-6 hidden aspect-[4/3] overflow-hidden rounded-2xl lg:block">
+                        <Image src={group.image} alt="" fill sizes="30vw" className="object-cover" />
+                      </Reveal>
+                    )}
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-x-6 gap-y-2 lg:col-span-5 lg:justify-end">
-                  {cats.map((c) => (
-                    <Link key={c.slug} href={`/productos/${c.slug}`} className="lbl border-b border-transparent pb-0.5 text-ink-2 transition-colors hover:border-brand-navy-dark hover:text-brand-navy-dark">
-                      {c.name}
-                    </Link>
-                  ))}
+
+                {/* Categorías */}
+                <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:col-span-8">
+                  {cats.map((c, i) => {
+                    const img = getCategoryImage(c.slug);
+                    const from = getCategoryFromPrice(c.slug);
+                    return (
+                      <Reveal key={c.slug} delay={(i % 3) * 0.06}>
+                        <Link href={`/productos/${c.slug}`} className="group block">
+                          <div className="relative aspect-square overflow-hidden rounded-2xl border border-line bg-white transition-[border-color,box-shadow] duration-500 group-hover:border-brand-navy/25 group-hover:shadow-[0_24px_50px_-30px_rgba(6,44,71,0.45)]">
+                            {img && (
+                              <ProductShot
+                                src={img}
+                                alt=""
+                                sizes="(max-width: 640px) 45vw, 22vw"
+                                pad="10%"
+                                maxScale={1.25}
+                                className="transition-transform duration-700 ease-out-quint group-hover:scale-[1.05]"
+                              />
+                            )}
+                            <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy-dark text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                              <ArrowRight className="h-4 w-4" />
+                            </span>
+                          </div>
+                          <p className="mt-3 font-heading text-[17px] font-semibold leading-tight text-brand-navy-dark">{c.name}</p>
+                          <p className="mt-1 text-[13px] text-ink-3">
+                            {c.count} {c.count === 1 ? "equipo" : "equipos"}
+                            {from != null && <> · desde {formatCOP(from)}</>}
+                          </p>
+                        </Link>
+                      </Reveal>
+                    );
+                  })}
                 </div>
               </div>
-              <TileGrid>
-                {products.map((p, i) => (
-                  <ProductTile key={p.id} product={p} tall priority={i < 4 && group === CATEGORY_GROUPS[0]} />
-                ))}
-              </TileGrid>
             </section>
           );
         })}

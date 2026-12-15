@@ -1771,66 +1771,6 @@
     "sourceFile": "CATALOGO UTENSILIOS.pdf"
   },
   {
-    "id": "utensilios--tabla-en-acero-carne",
-    "slug": "tabla-en-acero-carne",
-    "title": "TABLA EN ACERO (CARNE)",
-    "category": "Utensilios",
-    "categorySlug": "utensilios",
-    "price": 110000,
-    "priceVariants": null,
-    "specs": {
-      "MATERIALES": "ACERO INOXIDABLE 304 CAL.18",
-      "MEDIDAS": "45CM X 35CM",
-      "COLOR": "CROMADO",
-      "CATEGORIA": "UTENSILIOS"
-    },
-    "images": [
-      "/products/utensilios/tabla-en-acero-carne-1.webp"
-    ],
-    "sourcePage": 7,
-    "sourceFile": "CATALOGO UTENSILIOS.pdf"
-  },
-  {
-    "id": "utensilios--tabla-en-acero-verdura",
-    "slug": "tabla-en-acero-verdura",
-    "title": "TABLA EN ACERO (VERDURA)",
-    "category": "Utensilios",
-    "categorySlug": "utensilios",
-    "price": 90000,
-    "priceVariants": null,
-    "specs": {
-      "MATERIALES": "ACERO INOXIDABLE 304 CAL.18",
-      "MEDIDAS": "30CM X 40CM",
-      "COLOR": "CROMADO",
-      "CATEGORIA": "UTENSILIOS"
-    },
-    "images": [
-      "/products/utensilios/tabla-en-acero-verdura-1.webp"
-    ],
-    "sourcePage": 8,
-    "sourceFile": "CATALOGO UTENSILIOS.pdf"
-  },
-  {
-    "id": "utensilios--tabla-en-acero-fruta",
-    "slug": "tabla-en-acero-fruta",
-    "title": "TABLA EN ACERO (FRUTA)",
-    "category": "Utensilios",
-    "categorySlug": "utensilios",
-    "price": 80000,
-    "priceVariants": null,
-    "specs": {
-      "MATERIALES": "ACERO INOXIDABLE 304 CAL. 18",
-      "MEDIDAS": "30CM X 20CM",
-      "COLOR": "CROMADO",
-      "CATEGORIA": "UTENSILIOS"
-    },
-    "images": [
-      "/products/utensilios/tabla-en-acero-fruta-1.webp"
-    ],
-    "sourcePage": 9,
-    "sourceFile": "CATALOGO UTENSILIOS.pdf"
-  },
-  {
     "id": "hornos-tipo-tunel--tunel-para-arepas-con-4-bandas-de",
     "slug": "tunel-para-arepas-con-4-bandas-de",
     "title": "TUNEL PARA AREPAS CON 4 BANDAS DE",
