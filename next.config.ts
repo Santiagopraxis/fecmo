@@ -34,6 +34,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // fecmo.vercel.app es solo la dirección técnica de Vercel: se redirige al dominio oficial para no duplicar contenido en Google.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "fecmo.vercel.app" }],
+        destination: "https://www.industriasfecmo.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

@@ -60,4 +60,8 @@ export function isLegalReady(): boolean {
   return missingCompanyFields().length === 0;
 }
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.industriasfecmo.com").replace(/\/$/, "");
+/**
+ * Dominio oficial. Va fijo a propósito: en Vercel NEXT_PUBLIC_SITE_URL apunta a fecmo.vercel.app, y usarlo
+ * le diría a Google que la web oficial es la de Vercel (canónicas y sitemap). Solo se cambia con CANONICAL_SITE_URL.
+ */
+export const SITE_URL = (process.env.CANONICAL_SITE_URL ?? "https://www.industriasfecmo.com").replace(/\/$/, "");
