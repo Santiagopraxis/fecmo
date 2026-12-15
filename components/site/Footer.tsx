@@ -4,6 +4,8 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { CATEGORY_GROUPS } from "@/lib/category-groups";
 import type { Category } from "@/lib/types";
 import { FooterCta } from "@/components/site/FooterCta";
+import { COMPANY, isLegalReady } from "@/lib/company";
+import { paymentsStatus } from "@/lib/wompi";
 
 export function Footer({ categories }: { categories: Category[] }) {
   const bySlug = new Map(categories.map((c) => [c.slug, c]));
@@ -77,8 +79,20 @@ export function Footer({ categories }: { categories: Category[] }) {
         </div>
 
         <div className="wrap flex flex-col gap-2 border-t border-line py-6 text-[13px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {year} Industrias FECMO Soluciones Industriales</p>
-          <p>Pagos seguros con Wompi · Envíos a toda Colombia</p>
+          <p>
+            © {year} {COMPANY.legalName ?? "Industrias FECMO"}
+            {COMPANY.nit ? ` · NIT ${COMPANY.nit}` : ""}
+          </p>
+          {isLegalReady() && (
+            <nav aria-label="Información legal" className="flex flex-wrap gap-x-4 gap-y-1">
+              <Link href="/terminos" className="hover:text-brand-navy-dark">Términos</Link>
+              <Link href="/privacidad" className="hover:text-brand-navy-dark">Datos personales</Link>
+              <Link href="/envios-garantia-devoluciones" className="hover:text-brand-navy-dark">Envíos y garantía</Link>
+              <Link href="/pqr" className="hover:text-brand-navy-dark">PQR</Link>
+              <a href="https://www.sic.gov.co" target="_blank" rel="noopener noreferrer" className="hover:text-brand-navy-dark">SIC</a>
+            </nav>
+          )}
+          <p>{paymentsStatus().enabled ? "Pagos seguros con Wompi · " : ""}Envíos a toda Colombia</p>
         </div>
       </div>
     </footer>

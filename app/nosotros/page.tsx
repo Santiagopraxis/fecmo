@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: "Nosotros",
   description:
     "Industrias FECMO — Fabricantes de equipos industriales en Armenia, Quindío. Maquinaria para emprendedores y empresas del sector de alimentos en Colombia.",
+  alternates: { canonical: "/nosotros" },
 };
 
 const VALUES = [

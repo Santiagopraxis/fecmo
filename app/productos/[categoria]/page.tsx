@@ -5,6 +5,7 @@ import { CATEGORY_GROUPS } from "@/lib/category-groups";
 import { CollectionHero } from "@/components/products/CollectionHero";
 import { LuxGrid } from "@/components/products/LuxGrid";
 import { CATEGORY_BANNERS } from "@/lib/category-banners";
+import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllCategories().map((c) => ({ categoria: c.slug }));
@@ -15,8 +16,13 @@ export async function generateMetadata({ params }: { params: Promise<{ categoria
   const category = getCategory(categoria);
   if (!category) return {};
   return {
-    title: category.name,
-    description: `${category.count} equipos de ${category.name.toLowerCase()} fabricados por Industrias FECMO. Envíos a toda Colombia.`,
+    title: category.slug === "importados" ? "Equipos importados" : `${category.name} industriales`,
+    description:
+      category.slug === "importados"
+        ? `${category.count} equipos importados para negocios de alimentos, con garantía y envío a toda Colombia desde Industrias FECMO.`
+        : `${category.count} modelos de ${category.name.toLowerCase()} fabricados en acero por Industrias FECMO en Armenia, Quindío. Precios y envío a toda Colombia.`,
+    alternates: { canonical: `/productos/${category.slug}` },
+    openGraph: { images: getCategoryImage(category.slug) ? [getCategoryImage(category.slug)!] : undefined },
   };
 }
 
@@ -35,8 +41,15 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       ? `${category.count} equipos importados que complementan nuestra línea de fabricación, con envío a toda Colombia.`
       : `${category.count} ${category.count === 1 ? "equipo" : "equipos"} de ${category.name.toLowerCase()} fabricados en nuestro taller, con envío a toda Colombia.`;
 
+  const crumbsLd = breadcrumbJsonLd([
+    { name: "Inicio", path: "/" },
+    { name: "Catálogo", path: "/productos" },
+    { name: category.name },
+  ]);
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(crumbsLd) }} />
       <CollectionHero
         crumbs={[
           { label: "Inicio", href: "/" },

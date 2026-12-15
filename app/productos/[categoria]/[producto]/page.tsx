@@ -12,6 +12,8 @@ import { FullBleed } from "@/components/site/FullBleed";
 import { Reveal } from "@/components/site/Reveal";
 import { CATEGORY_BANNERS } from "@/lib/category-banners";
 import { Breadcrumbs } from "@/components/site/PageIntro";
+import { SITE_URL } from "@/lib/company";
+import { breadcrumbJsonLd, jsonLdString } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getAllProducts().map((p) => ({ categoria: p.categorySlug, producto: p.slug }));
@@ -26,8 +28,11 @@ export async function generateMetadata({
   const product = getProduct(categoria, producto);
   if (!product) return {};
   const title = prettyTitle(product.title);
+  const sub = productSubtitle(product);
+  const path = `/productos/${product.categorySlug}/${product.slug}`;
   return {
-    title: `${title} — ${product.category}`,
+    title: sub ? `${title} · ${sub}` : title,
+    alternates: { canonical: path },
     description: `${title} de Industrias FECMO. ${Object.entries(product.specs)
       .filter(([k]) => k !== "CATEGORIA")
       .slice(0, 3)
@@ -57,28 +62,41 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: title,
+    name: subtitle ? `${title} · ${subtitle}` : title,
+    sku: product.id,
+    url: `${SITE_URL}/productos/${product.categorySlug}/${product.slug}`,
     category: product.category,
-    image: product.images,
-    brand: { "@type": "Brand", name: "Industrias FECMO" },
+    image: product.images.map((src) => `${SITE_URL}${src}`),
+    description: specEntries.map(([k, v]) => `${prettyLabel(k)}: ${prettySpec(v)}`).join(". "),
+    ...(product.categorySlug === "importados" ? {} : { brand: { "@type": "Brand", name: "Industrias FECMO" }, manufacturer: { "@id": `${SITE_URL}/#organization` } }),
     ...(product.price
       ? {
           offers: {
             "@type": "Offer",
+            url: `${SITE_URL}/productos/${product.categorySlug}/${product.slug}`,
             priceCurrency: "COP",
             price: product.price,
+            itemCondition: "https://schema.org/NewCondition",
             availability: "https://schema.org/InStock",
+            seller: { "@id": `${SITE_URL}/#organization` },
           },
         }
       : {}),
   };
+  const crumbsLd = breadcrumbJsonLd([
+    { name: "Inicio", path: "/" },
+    { name: "Catálogo", path: "/productos" },
+    { name: product.category, path: `/productos/${product.categorySlug}` },
+    { name: title },
+  ]);
 
   const related4 = related.slice(0, 4);
   const mood = CATEGORY_BANNERS[categoria] ?? "/editorial/horno-detalle.jpg";
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(crumbsLd) }} />
 
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Fotos: en escritorio una debajo de otra, enormes y sobre blanco */}

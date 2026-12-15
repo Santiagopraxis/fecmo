@@ -152,8 +152,8 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy-dark/45 via-transparent to-transparent" />
 
       {/* Texto de cada foto */}
-      <motion.div style={reduce ? undefined : { y: textY, opacity: textOp }} className="absolute inset-x-0 bottom-[150px] sm:bottom-[170px]">
-        <div className="wrap">
+      <motion.div style={reduce ? undefined : { y: textY, opacity: textOp }} className="absolute inset-x-0 bottom-[112px] sm:bottom-[118px]">
+        <div className="px-5 sm:px-8 lg:px-12">
           <AnimatePresence mode="wait">
             <motion.div key={slide.label} exit={{ opacity: 0, y: -16, transition: { duration: 0.35 } }}>
               <div className="overflow-hidden">
@@ -161,9 +161,9 @@ export function Hero() {
                   {String(index + 1).padStart(2, "0")} — {slide.label}
                 </motion.p>
               </div>
-              <h1 className="t-giant mt-4 max-w-[15ch] text-[clamp(2.7rem,7.4vw,7.5rem)]" aria-live="polite">
+              <h1 className="t-giant mt-3 max-w-[14ch] text-[clamp(2.3rem,5.2vw,5.4rem)] leading-[0.86]" aria-live="polite">
                 {slide.title.map((line, i) => (
-                  <span key={line} className="block overflow-hidden pb-[0.06em]">
+                  <span key={line} className="block overflow-x-visible overflow-y-clip pb-[0.05em]">
                     <motion.span
                       className="block"
                       initial={{ y: "110%" }}
@@ -179,9 +179,9 @@ export function Hero() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.9, delay: 0.75, ease }}
-                className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10"
+                className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8"
               >
-                <p className="max-w-sm text-[16px] leading-relaxed text-white/80">{slide.text}</p>
+                <p className="max-w-[34ch] text-[15px] leading-snug text-white/80">{slide.text}</p>
                 <Link href={slide.href} className="btn-lux btn-lux-white self-start sm:self-auto" onPointerDown={(e) => e.stopPropagation()}>
                   {slide.cta}
                 </Link>
@@ -193,7 +193,7 @@ export function Hero() {
 
       {/* Pestañas con avance + flechas */}
       <div className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-brand-navy-dark/20 backdrop-blur-md">
-        <div className="wrap flex items-stretch sm:pr-40">
+        <div className="flex items-stretch px-5 pr-20 sm:px-8 sm:pr-40 lg:px-12 lg:pr-40">
           <div className="grid flex-1 grid-cols-4">
             {SLIDES.map((s, i) => (
               <button
@@ -222,7 +222,7 @@ export function Hero() {
               </button>
             ))}
           </div>
-          <div className="ml-4 flex items-center gap-2 border-l border-white/15 pl-4 sm:ml-8 sm:pl-8">
+          <div className="ml-4 hidden items-center gap-2 border-l border-white/15 pl-4 sm:ml-8 sm:flex sm:pl-8">
             <button
               type="button"
               onClick={back}

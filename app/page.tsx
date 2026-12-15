@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllCategories, getCategoryImage, getProductsByCategory, getShowcaseProducts } from "@/lib/products";
 import { ProductTile, TileGrid } from "@/components/products/ProductTile";
@@ -22,6 +23,8 @@ const BROWSE = [
   "procesadores-de-carnes",
   "hornos-lechoneros",
 ];
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const categories = getAllCategories();

@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Catálogo de productos",
   description:
     "Todo el catálogo de maquinaria industrial de Industrias FECMO por familias: hornos, cocción y fritura, procesamiento, panadería, utensilios e importados.",
+  alternates: { canonical: "/productos" },
 };
 
 /** Catálogo por familias: primero eliges qué tipo de equipo buscas, después ves los productos de esa categoría. */

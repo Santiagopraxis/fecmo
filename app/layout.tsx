@@ -8,6 +8,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { MotionProvider } from "@/components/site/MotionProvider";
 import { getAllCategories, getCategoryFromPrice, getCategoryImage } from "@/lib/products";
+import { SITE_URL } from "@/lib/company";
+import { jsonLdString, organizationJsonLd } from "@/lib/seo";
 
 const spartan = League_Spartan({
   variable: "--font-spartan",
@@ -22,13 +24,21 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3300"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Industrias FECMO | Maquinaria Industrial para Alimentos",
     template: "%s | Industrias FECMO",
   },
   description:
     "Fabricantes de maquinaria industrial para el sector de alimentos en Colombia: hornos, freidoras, molinos, túneles para arepas, estufas y más. Acero inoxidable, envíos a todo el país.",
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    siteName: "Industrias FECMO",
+    images: [{ url: "/editorial/panaderia.jpg", width: 2000, height: 1125, alt: "Hornos industriales FECMO en una panadería" }],
+  },
+  twitter: { card: "summary_large_image" },
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
   other: {
     "facebook-domain-verification": "nndm5vzgw1kukqaul3ufclkro8p44j",
   },
@@ -50,6 +60,7 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${spartan.variable} ${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(organizationJsonLd()) }} />
         <SmoothScroll />
         <MotionProvider>
           <Header categories={categories} images={images} fromPrices={fromPrices} />

@@ -239,6 +239,15 @@
     .t-fit { --fit-w: calc(min(100vw, 1280px) - 5rem); }
     .t-fit.t-fit-half { --fit-w: calc((min(100vw, 1280px) - 7.5rem) / 2); }
   }
+  /* Texto largo de políticas legales */
+  .legal h2 { @apply mt-12 font-heading text-[22px] font-semibold leading-tight text-brand-navy-dark; }
+  .legal h3 { @apply mt-6 text-[16px] font-semibold text-brand-navy-dark; }
+  .legal p, .legal li { @apply text-[15.5px] leading-[1.7] text-ink-2; }
+  .legal p { @apply mt-4; }
+  .legal ul, .legal ol { @apply mt-3 space-y-2 pl-5; }
+  .legal ul { list-style: disc; }
+  .legal ol { list-style: decimal; }
+  .legal a { @apply text-brand-navy underline underline-offset-2; }
   .t-big {
     @apply font-heading font-semibold tracking-[-0.025em];
     font-size: clamp(2.5rem, 5.2vw, 5.25rem);

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Contacto",
   description:
     "Contáctanos: Cra 19a #17-24, Armenia, Quindío. WhatsApp +57 317 588 2755. Síguenos en @industrias.fecmo.",
+  alternates: { canonical: "/contacto" },
 };
 
 const INFO = [

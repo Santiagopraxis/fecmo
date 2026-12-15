@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ConfirmacionClient from "./ConfirmacionClient";
 
 export const metadata: Metadata = {
-  title: "Pedido confirmado",
+  title: "Estado de tu pago",
+  robots: { index: false, follow: false },
 };
 
 export default function ConfirmacionPage() {

@@ -5,6 +5,7 @@ import { getShowcaseProducts } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Carrito de compras",
+  robots: { index: false, follow: true },
 };
 
 const SUGGESTED = ["hornos-panaderos", "hornos-tipo-tunel", "hornos-para-pollos", "freidoras"];

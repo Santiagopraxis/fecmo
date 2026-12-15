@@ -5,7 +5,7 @@ import BuscarClient from "./BuscarClient";
 export const metadata: Metadata = {
   title: "Buscar",
   description: "Busca maquinaria industrial en el catálogo de Industrias FECMO.",
-  robots: { index: false },
+  robots: { index: false, follow: true },
 };
 
 export default function BuscarPage() {
