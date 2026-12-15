@@ -1,56 +1,60 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 import { getAllCategories, getCategory, getProductsByCategory } from "@/lib/products";
-import { ProductGrid } from "@/components/products/ProductGrid";
+import { CATEGORY_GROUPS } from "@/lib/category-groups";
+import { CollectionHero } from "@/components/products/CollectionHero";
+import { LuxGrid } from "@/components/products/LuxGrid";
+import { CATEGORY_BANNERS } from "@/lib/category-banners";
 
 export function generateStaticParams() {
   return getAllCategories().map((c) => ({ categoria: c.slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ categoria: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ categoria: string }> }): Promise<Metadata> {
   const { categoria } = await params;
   const category = getCategory(categoria);
   if (!category) return {};
   return {
     title: category.name,
-    description: `Explora ${category.count} equipos de ${category.name} fabricados por Industrias FECMO en acero inoxidable industrial.`,
+    description: `${category.count} equipos de ${category.name.toLowerCase()} fabricados por Industrias FECMO. Envíos a toda Colombia.`,
   };
 }
 
-export default async function CategoryPage({
-  params,
-}: {
-  params: Promise<{ categoria: string }>;
-}) {
+export default async function CategoryPage({ params }: { params: Promise<{ categoria: string }> }) {
   const { categoria } = await params;
   const category = getCategory(categoria);
   if (!category) notFound();
 
+  const categories = getAllCategories();
   const products = getProductsByCategory(categoria);
+  const group = CATEGORY_GROUPS.find((g) => g.slugs.includes(categoria));
+
+  const siblings = (group?.slugs ?? [categoria]).map((slug) => categories.find((c) => c.slug === slug)).filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const lead =
+    categoria === "importados"
+      ? `${category.count} equipos importados que complementan nuestra línea de fabricación, con envío a toda Colombia.`
+      : `${category.count} ${category.count === 1 ? "equipo" : "equipos"} de ${category.name.toLowerCase()} fabricados en nuestro taller, con envío a toda Colombia.`;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <nav className="mb-6 flex items-center gap-1.5 text-xs text-muted-foreground">
-        <Link href="/" className="hover:text-brand-navy">Inicio</Link>
-        <ChevronRight className="h-3 w-3" />
-        <Link href="/productos" className="hover:text-brand-navy">Productos</Link>
-        <ChevronRight className="h-3 w-3" />
-        <span className="font-medium text-brand-navy">{category.name}</span>
-      </nav>
-
-      <h1 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
-        {category.name}
-      </h1>
-
-      <div className="mt-8">
-        <ProductGrid products={products} />
+    <>
+      <CollectionHero
+        crumbs={[
+          { label: "Inicio", href: "/" },
+          { label: "Catálogo", href: "/productos" },
+          { label: category.name },
+        ]}
+        label={group ? group.name : "Catálogo"}
+        title={category.name}
+        lead={lead}
+        image={CATEGORY_BANNERS[categoria]}
+        productImage={products[0]?.images[0]}
+      />
+      <div className="pb-24">
+        <LuxGrid
+          products={products}
+          tabs={siblings.map((c) => ({ href: `/productos/${c.slug}`, label: `${c.name} · ${c.count}`, active: c.slug === categoria }))}
+        />
       </div>
-    </div>
+    </>
   );
 }

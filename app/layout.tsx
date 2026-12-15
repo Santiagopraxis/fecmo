@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { League_Spartan, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppFloatButton } from "@/components/site/WhatsAppFloatButton";
 import { Toaster } from "@/components/ui/sonner";
-import { getAllCategories, getCategoryImage, getProductsByCategory } from "@/lib/products";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
+import { getAllCategories, getCategoryImage } from "@/lib/products";
 
-const leagueSpartan = League_Spartan({
-  variable: "--font-heading",
+const spartan = League_Spartan({
+  variable: "--font-spartan",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["500", "600", "700", "800"],
 });
 
 const inter = Inter({
-  variable: "--font-sans",
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
@@ -26,10 +27,14 @@ export const metadata: Metadata = {
     template: "%s | Industrias FECMO",
   },
   description:
-    "Soluciones industriales para emprendedores. Maquinaria industrial para el sector alimentario en Colombia: hornos, freidoras, ollas, molinos y más.",
+    "Fabricantes de maquinaria industrial para el sector de alimentos en Colombia: hornos, freidoras, molinos, túneles para arepas, estufas y más. Acero inoxidable, envíos a todo el país.",
   other: {
     "facebook-domain-verification": "nndm5vzgw1kukqaul3ufclkro8p44j",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#062c47",
 };
 
 export default function RootLayout({
@@ -38,20 +43,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const categories = getAllCategories();
-  const categoryImages = Object.fromEntries(
-    categories.map((c) => [c.slug, getCategoryImage(c.slug)])
-  );
-  const categoryProducts = Object.fromEntries(
-    categories.map((c) => [c.slug, getProductsByCategory(c.slug).slice(0, 4)])
-  );
+  const images = Object.fromEntries(categories.map((c) => [c.slug, getCategoryImage(c.slug)]));
 
   return (
-    <html
-      lang="es"
-      className={`${leagueSpartan.variable} ${inter.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col font-sans">
-        <Header categories={categories} categoryImages={categoryImages} categoryProducts={categoryProducts} />
+    <html lang="es" className={`${spartan.variable} ${inter.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">
+        <SmoothScroll />
+        <Header categories={categories} images={images} />
         <main className="flex-1">{children}</main>
         <Footer categories={categories} />
         <WhatsAppFloatButton />

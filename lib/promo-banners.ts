@@ -11,7 +11,7 @@ export type PromoBanner = {
 };
 
 // Edita/agrega banners aqui. Para agregar una imagen nueva, guardala en
-// public/flow/ y pon la ruta en `image` (ej. "/flow/mi-imagen.jpeg").
+// public/editorial/ (idealmente ~2000 px de ancho) y pon la ruta en `image` (ej. "/editorial/mi-imagen.jpg").
 export const PROMO_BANNERS: PromoBanner[] = [
   {
     id: "producto-semana",
@@ -20,7 +20,7 @@ export const PROMO_BANNERS: PromoBanner[] = [
     subtitle: "Acero inoxidable industrial, garantía en soldaduras y despacho a toda Colombia.",
     ctaLabel: "Ver hornos panaderos",
     href: "/productos/hornos-panaderos",
-    image: "/flow/horno-humo-detalle.jpeg",
+    image: "/editorial/horno-detalle.jpg",
   },
   {
     id: "molinos",
@@ -29,7 +29,7 @@ export const PROMO_BANNERS: PromoBanner[] = [
     subtitle: "Alta capacidad de molienda, construidos para uso intensivo todos los días.",
     ctaLabel: "Ver molinos",
     href: "/productos/molinos",
-    image: "/flow/molino-industrial.jpeg",
+    image: "/editorial/molino-industrial.jpg",
   },
   {
     id: "laminadoras",
@@ -38,6 +38,6 @@ export const PROMO_BANNERS: PromoBanner[] = [
     subtitle: "Equipos especializados para producción de arepas a escala. Consúltanos.",
     ctaLabel: "Consultar disponibilidad",
     href: "/contacto",
-    image: "/flow/laminadora-arepas.jpeg",
+    image: "/editorial/laminadora-arepas.jpg",
   },
 ];

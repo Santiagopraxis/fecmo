@@ -1,172 +1,177 @@
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, ShieldCheck, Truck, Wrench, Star } from "lucide-react";
-import {
-  getAllCategories,
-  getCategoryImage,
-  getFeaturedProducts,
-} from "@/lib/products";
-import { CategoryCard } from "@/components/products/CategoryCard";
-import { ProductCard } from "@/components/products/ProductCard";
+import { getAllCategories, getCategoryImage, getProductsByCategory, getShowcaseProducts } from "@/lib/products";
+import { ProductTile, TileGrid } from "@/components/products/ProductTile";
+import { HorizontalGallery } from "@/components/products/HorizontalGallery";
 import { Hero } from "@/components/site/Hero";
-import { PromoBannerCarousel } from "@/components/site/PromoBannerCarousel";
+import { FullBleed } from "@/components/site/FullBleed";
+import { Reveal } from "@/components/site/Reveal";
+import { LineReveal, RevealImage, ScrollWords } from "@/components/site/Motion";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-const FEATURED_CATEGORY_SLUGS = [
+const SHOWCASE = ["hornos-panaderos", "hornos-tipo-tunel", "hornos-para-pollos", "freidoras", "molinos", "hornos-para-pizza", "asadores-y-parrillas", "fogones-de-lena"];
+const BAKERY = ["hornos-panaderos", "hornos-rotatorios-de-panaderia", "cuartos-de-crecimiento", "bandejas"];
+const BROWSE = [
   "hornos-panaderos",
-  "freidoras",
-  "ollas",
-  "estufas",
-  "molinos",
-  "asadores-y-parrillas",
+  "hornos-tipo-tunel",
   "hornos-para-pollos",
-  "utensilios",
+  "freidoras",
+  "molinos",
+  "hornos-para-pizza",
+  "fogones-de-lena",
+  "estufas",
+  "procesadores-de-carnes",
+  "hornos-lechoneros",
 ];
 
 export default function Home() {
   const categories = getAllCategories();
-  const featuredCategories = FEATURED_CATEGORY_SLUGS.map((slug) =>
-    categories.find((c) => c.slug === slug)
-  ).filter((c): c is NonNullable<typeof c> => Boolean(c));
-  const featuredProducts = getFeaturedProducts(8);
-  const totalProducts = categories.reduce((sum, c) => sum + c.count, 0);
+  const bySlug = new Map(categories.map((c) => [c.slug, c]));
+  const showcase = getShowcaseProducts(SHOWCASE, 8);
+  const bakery = BAKERY.flatMap((s) => getProductsByCategory(s)).filter((p) => p.images.length > 0).slice(0, 4);
+  const gallery = BROWSE.flatMap((slug) => {
+    const cat = bySlug.get(slug);
+    const img = getCategoryImage(slug);
+    return cat && img ? [{ href: `/productos/${slug}`, title: cat.name, meta: `${cat.count}`, image: img, contain: true }] : [];
+  });
 
   return (
     <>
-      <Hero totalProducts={totalProducts} totalCategories={categories.length} />
+      <Hero />
 
-      <PromoBannerCarousel />
-
-      {/* Confianza */}
-      <section className="border-b border-border bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-8">
-          {[
-            { icon: ShieldCheck, label: "Garantía en materiales y soldaduras" },
-            { icon: Wrench, label: "Acero inoxidable industrial" },
-            { icon: Truck, label: "Envíos a toda Colombia" },
-            { icon: Star, label: "+88 equipos en catálogo" },
-          ].map(({ icon: Icon, label }) => (
-            <div key={label} className="flex flex-col items-center gap-2 text-center sm:flex-row sm:text-left">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-teal/10 text-brand-teal">
-                <Icon className="h-5 w-5" />
-              </div>
-              <p className="text-sm font-medium text-brand-navy">{label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Categorías destacadas */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mb-8 flex items-end justify-between gap-4">
+      {/* Los más pedidos, a lo Gucci: grandes y sobre blanco */}
+      <section className="pt-24 sm:pt-32">
+        <div className="wrap mb-12 flex items-end justify-between gap-6">
           <div>
-            <h2 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
-              Explora por categoría
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {categories.length} categorías de maquinaria industrial para el sector alimentario
-            </p>
+            <Reveal y={12}>
+              <p className="lbl text-ink-3">Selección</p>
+            </Reveal>
+            <LineReveal lines={["Los más pedidos"]} className="t-sec mt-3 text-brand-navy-dark" />
           </div>
-          <Link
-            href="/productos"
-            className="hidden shrink-0 items-center gap-1 text-sm font-medium text-brand-teal-dark hover:underline sm:inline-flex"
-          >
-            Ver todas <ArrowRight className="h-4 w-4" />
+          <Link href="/productos" className="btn-lux btn-lux-line hidden sm:inline-flex">
+            Ver todos
           </Link>
         </div>
-
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {featuredCategories.map((cat, i) => (
-            <CategoryCard key={cat.slug} category={cat} image={getCategoryImage(cat.slug)} index={i} />
+        <TileGrid>
+          {showcase.map((p, i) => (
+            <ProductTile key={p.id} product={p} priority={i < 4} tall />
           ))}
-        </div>
+        </TileGrid>
+      </section>
 
-        <div className="mt-6 text-center sm:hidden">
-          <Link
-            href="/productos"
-            className="inline-flex items-center gap-1 text-sm font-medium text-brand-teal-dark hover:underline"
-          >
-            Ver todas las categorías <ArrowRight className="h-4 w-4" />
+      <div className="h-24 sm:h-32" />
+
+      <FullBleed
+        image="/editorial/horno-detalle.jpg"
+        label="Acero inoxidable"
+        title={["Acero que aguanta", "el ritmo de tu negocio."]}
+        text="Láminas cortadas, dobladas y soldadas en nuestro taller para trabajar todos los días, por años."
+        cta={{ href: "/productos/hornos-panaderos", label: "Ver hornos" }}
+        secondary={{ href: "/productos/hornos-rotatorios-de-panaderia", label: "Rotatorios" }}
+        align="bottom-left"
+      />
+
+      {/* Dos fotos lado a lado, como un proyecto de constructora */}
+      <section className="grid grid-cols-1 gap-1 bg-white pt-1 md:grid-cols-2">
+        {[
+          { href: "/productos/hornos-tipo-tunel", image: "/editorial/arepas.jpg", label: "Túneles para arepas", title: "Arepas a escala" },
+          { href: "/productos/hornos-para-pollos", image: "/editorial/asadero.jpg", label: "Hornos para pollos", title: "Asar a la vista" },
+        ].map((t, i) => (
+          <Link key={t.href} href={t.href} className="group relative isolate flex h-[78svh] min-h-[520px] items-end overflow-hidden text-white">
+            <RevealImage src={t.image} sizes="(max-width: 768px) 100vw, 50vw" className="absolute inset-0 -z-20" from={i === 0 ? "left" : "right"} />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark/80 via-brand-navy-dark/10 to-transparent transition-opacity duration-700 group-hover:opacity-90" />
+            <div className="w-full p-8 sm:p-12">
+              <p className="lbl text-white/75">{t.label}</p>
+              <p className="mt-3 font-heading text-[clamp(2.2rem,3.8vw,3.8rem)] font-semibold leading-none tracking-[-0.025em]">{t.title}</p>
+              <span className="lbl mt-6 inline-flex items-center gap-3 border-b border-white/60 pb-1 transition-colors group-hover:border-white">Descubrir</span>
+            </div>
           </Link>
+        ))}
+      </section>
+
+      {/* Manifiesto */}
+      <section className="bg-brand-navy-dark py-28 text-white sm:py-40">
+        <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <p className="lbl text-white/50 lg:col-span-3">El taller</p>
+          <div className="lg:col-span-9">
+            <ScrollWords
+              className="font-heading text-[clamp(1.8rem,3.6vw,3.4rem)] font-medium leading-[1.12] tracking-[-0.02em]"
+              text="Cortamos, doblamos y soldamos cada lámina de acero en Armenia, Quindío. Hablas directo con quien fabrica tu equipo, y te acompañamos antes, durante y después de la compra."
+            />
+            <Reveal delay={0.1} className="mt-12 grid grid-cols-2 gap-8 border-t border-white/15 pt-8 sm:grid-cols-4">
+              {[
+                ["88", "equipos en catálogo"],
+                ["24", "categorías"],
+                ["100%", "fabricación propia"],
+                ["COL", "envíos a todo el país"],
+              ].map(([n, t]) => (
+                <div key={t}>
+                  <p className="font-heading text-[clamp(2.2rem,3.4vw,3.2rem)] font-semibold leading-none text-brand-teal">{n}</p>
+                  <p className="mt-2 text-[14px] text-white/65">{t}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Productos destacados */}
-      <section className="bg-white py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8">
-            <h2 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">
-              Equipos destacados
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Los más pedidos por emprendedores y negocios de alimentos
-            </p>
+      <HorizontalGallery label="Catálogo" title="Explora por categoría" items={gallery} />
+
+      <FullBleed
+        image="/editorial/molino-industrial.jpg"
+        label="Molinos industriales"
+        title={["Controla tu masa", "desde el grano."]}
+        cta={{ href: "/productos/molinos", label: "Ver molinos" }}
+        shade={0.4}
+      />
+
+      {bakery.length >= 4 && (
+        <section className="py-24 sm:py-32">
+          <div className="wrap mb-12 flex items-end justify-between gap-6">
+            <div>
+              <p className="lbl text-ink-3">Panadería</p>
+              <LineReveal lines={["Todo para tu panadería"]} className="t-sec mt-3 text-brand-navy-dark" />
+            </div>
+            <Link href="/productos/hornos-panaderos" className="btn-lux btn-lux-line hidden sm:inline-flex">
+              Ver panadería
+            </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-            {featuredProducts.map((product, i) => (
-              <ProductCard key={product.id} product={product} index={i} />
+          <TileGrid>
+            {bakery.map((p) => (
+              <ProductTile key={p.id} product={p} tall />
             ))}
+          </TileGrid>
+        </section>
+      )}
+
+      {/* Nuestra gente: foto grande + texto */}
+      <section className="grid grid-cols-1 lg:grid-cols-2">
+        <RevealImage src="/editorial/equipo.jpg" position="50% 35%" sizes="(max-width: 1024px) 100vw, 50vw" className="relative h-[70svh] lg:h-auto lg:min-h-[760px]" />
+        <div className="flex items-center bg-paper-2 px-6 py-20 sm:px-12 lg:px-20">
+          <div className="max-w-lg">
+            <p className="lbl text-ink-3">Nosotros</p>
+            <LineReveal lines={["Nuestra mayor", "fortaleza es", "nuestra gente."]} className="t-big mt-4 text-brand-navy-dark" />
+            <Reveal delay={0.15}>
+              <p className="mt-6 text-[16.5px] leading-relaxed text-ink">
+                Un equipo que te asesora antes de comprar, fabrica con cuidado y te respalda después. Así trabajamos para emprendedores y empresas de alimentos de toda Colombia.
+              </p>
+              <Link href="/nosotros" className="btn-lux btn-lux-dark mt-9">
+                Conoce a FECMO
+              </Link>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Equipo & CTA unificados */}
-      <section className="bg-muted/30 py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-border sm:flex">
-            <div className="relative h-72 sm:h-auto sm:w-1/2 lg:w-3/5">
-              <Image
-                src="/team.jpg"
-                alt="Equipo FECMO"
-                fill
-                className="object-cover"
-                sizes="(max-width: 640px) 100vw, 60vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/80 via-transparent to-transparent sm:hidden" />
-              <div className="absolute bottom-6 left-6 sm:hidden">
-                <h2 className="font-heading text-2xl font-bold text-white">
-                  El equipo detrás de FECMO
-                </h2>
-              </div>
-            </div>
-            <div className="flex flex-col justify-center p-8 sm:w-1/2 lg:w-2/5 sm:p-10 lg:p-14">
-              <h2 className="hidden font-heading text-2xl font-bold text-brand-navy sm:block sm:text-3xl">
-                El equipo detrás de FECMO
-              </h2>
-              <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-                Nuestra mayor fortaleza es nuestra gente. Un equipo humano comprometido con brindarte 
-                la mejor asesoría, calidad en fabricación y respaldo constante.
-              </p>
-              
-              <hr className="my-8 border-border" />
-
-              <h3 className="font-heading text-xl font-bold text-brand-navy">
-                ¿No encuentras el equipo que necesitas?
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Cuéntanos qué buscas para tu negocio y te ayudamos a encontrar la maquinaria industrial ideal.
-              </p>
-              
-              <div className="mt-8 flex flex-col gap-3 lg:flex-row">
-                <a
-                  href={buildWhatsAppLink("Hola, quiero asesoría para encontrar el equipo ideal para mi negocio.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center rounded-full bg-brand-teal px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-teal-dark text-center"
-                >
-                  Asesoría por WhatsApp
-                </a>
-                <Link
-                  href="/productos"
-                  className="inline-flex flex-1 items-center justify-center rounded-full border border-border px-6 py-3.5 text-sm font-semibold text-brand-navy transition-colors hover:bg-secondary text-center"
-                >
-                  Ver catálogo
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <FullBleed
+        image="/editorial/hero.jpg"
+        position="70% 60%"
+        label="Asesoría directa"
+        title={["¿Qué quieres", "producir?"]}
+        text="Cuéntanos tu proyecto y te recomendamos el equipo ideal. Te respondemos por WhatsApp."
+        cta={{ href: buildWhatsAppLink("Hola, quiero asesoría para elegir el equipo ideal para mi negocio."), label: "Hablar con un asesor", external: true }}
+        secondary={{ href: "/contacto", label: "Contacto" }}
+        shade={0.5}
+      />
     </>
   );
 }

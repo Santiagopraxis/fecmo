@@ -52,3 +52,24 @@ export function formatCOP(value: number | null | undefined): string {
     maximumFractionDigits: 0,
   }).format(value);
 }
+
+/** Un producto por categoría (con foto y precio si es posible), en el orden dado.
+ * Evita que la vitrina muestre siete "Horno panadero" seguidos. */
+export function getShowcaseProducts(categorySlugs: string[], count = 8): Product[] {
+  const picked: Product[] = [];
+  for (const slug of categorySlugs) {
+    const inCat = products.filter((p) => p.categorySlug === slug && p.images.length > 0);
+    const best = inCat.find((p) => p.price != null) ?? inCat[0];
+    if (best) picked.push(best);
+    if (picked.length >= count) break;
+  }
+  return picked;
+}
+
+export function getGroupImage(slugs: string[]): string | null {
+  for (const slug of slugs) {
+    const img = getCategoryImage(slug);
+    if (img) return img;
+  }
+  return null;
+}

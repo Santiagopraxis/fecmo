@@ -2,62 +2,80 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import type { Product } from "@/lib/types";
 import { formatCOP } from "@/lib/products";
+import { prettyTitle, productHref, productSubtitle } from "@/lib/format";
 import { useCartStore } from "@/lib/cart-store";
 
-export function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+/** Tarjeta de producto estilo tienda premium: foto sobre blanco, etiqueta, nombre y precio. */
+export function ProductCard({
+  product,
+  priority = false,
+  showCategory = true,
+  badge,
+}: {
+  product: Product;
+  index?: number;
+  priority?: boolean;
+  showCategory?: boolean;
+  badge?: string;
+}) {
   const addItem = useCartStore((s) => s.addItem);
+  const href = productHref(product);
+  const title = prettyTitle(product.title);
+  const subtitle = productSubtitle(product);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.05 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-shadow hover:shadow-lg hover:shadow-brand-navy/10"
-    >
-      <Link
-        href={`/productos/${product.categorySlug}/${product.slug}`}
-        className="relative block aspect-square w-full overflow-hidden bg-white"
-      >
+    <article className="group relative flex h-full flex-col">
+      <Link href={href} className="stage block aspect-square transition-[border-color,box-shadow] duration-500 group-hover:border-brand-navy/25 group-hover:shadow-[0_24px_48px_-28px_rgba(6,44,71,0.35)]" aria-label={title}>
         {product.images[0] ? (
           <Image
             src={product.images[0]}
-            alt={product.title}
+            alt={title}
             fill
-            sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
-            className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+            priority={priority}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-contain p-[9%] transition-transform duration-[900ms] ease-out-quint group-hover:scale-[1.04]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">
-            Sin imagen
-          </div>
+          <span className="absolute inset-0 flex items-center justify-center text-[13px] text-ink-3">Sin imagen</span>
         )}
+        <span className="absolute left-3 top-3 flex flex-wrap gap-1.5 sm:left-3.5 sm:top-3.5">
+          {badge && (
+            <span className="rounded-full bg-brand-navy-dark px-2.5 py-1 text-[11px] font-medium leading-none text-white">{badge}</span>
+          )}
+          {showCategory && (
+            <span className="rounded-full border border-line bg-white px-2.5 py-1 text-[11px] font-medium leading-none text-ink-2">
+              {product.category}
+            </span>
+          )}
+        </span>
       </Link>
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <Link href={`/productos/${product.categorySlug}/${product.slug}`}>
-          <h3 className="line-clamp-2 font-heading text-sm font-semibold text-brand-navy">
-            {product.title}
-          </h3>
+      <div className="mt-4 flex flex-1 items-start justify-between gap-3">
+        <Link href={href} className="flex min-w-0 flex-1 flex-col">
+          <h3 className="font-heading text-[17px] font-semibold leading-snug text-brand-navy-dark sm:text-[18.5px]">{title}</h3>
+          {subtitle && <p className="mt-0.5 line-clamp-1 text-[13.5px] text-ink-2">{subtitle}</p>}
+          <p className="mt-2 text-[15.5px] font-medium text-brand-navy-dark">
+            {product.price != null ? formatCOP(product.price) : <span className="text-brand-teal-dark">Precio a cotizar</span>}
+          </p>
         </Link>
-        <p className="text-base font-bold text-brand-navy">{formatCOP(product.price)}</p>
-
-        <button
-          onClick={() => {
-            addItem(product);
-            toast.success("Agregado al carrito", { description: product.title });
-          }}
-          className="mt-auto inline-flex items-center justify-center gap-2 rounded-full bg-brand-navy px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-teal hover:text-brand-navy-dark"
-        >
-          <ShoppingCart className="h-4 w-4" />
-          Agregar
-        </button>
+        {product.price != null && (
+          <button
+            type="button"
+            aria-label={`Agregar ${title} al carrito`}
+            onClick={() => {
+              addItem(product);
+              toast.success("Agregado al carrito", { description: title });
+            }}
+            className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line text-brand-navy-dark transition-colors duration-300 hover:border-brand-navy-dark hover:bg-brand-navy-dark hover:text-white"
+          >
+            <ShoppingBag className="h-[17px] w-[17px]" strokeWidth={1.6} />
+          </button>
+        )}
       </div>
-    </motion.div>
+    </article>
   );
 }

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function ProductGallery({ images, title }: { images: string[]; title: string }) {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: images.length > 1 });
@@ -26,26 +26,26 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-square items-center justify-center rounded-2xl bg-secondary text-sm text-muted-foreground">
+      <div className="stage flex aspect-square items-center justify-center text-[14px] text-ink-3">
         Sin imagen disponible
       </div>
     );
   }
 
   return (
-    <div>
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-white">
+    <div className="flex flex-col gap-3 sm:flex-row-reverse sm:gap-4">
+      <div className="stage relative flex-1">
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex">
             {images.map((src, i) => (
-              <div key={src} className="relative aspect-square min-w-0 flex-[0_0_100%]">
+              <div key={src} className="relative aspect-square min-w-0 flex-[0_0_100%] bg-white">
                 <Image
                   src={src}
-                  alt={`${title} - imagen ${i + 1}`}
+                  alt={`${title} — imagen ${i + 1}`}
                   fill
                   priority={i === 0}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain p-6"
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-contain p-[9%]"
                 />
               </div>
             ))}
@@ -53,36 +53,43 @@ export function ProductGallery({ images, title }: { images: string[]; title: str
         </div>
 
         {images.length > 1 && (
-          <>
+          <span className="absolute left-4 top-4 rounded-full border border-line bg-white px-2.5 py-1 text-[12px] text-ink-2 sm:left-5 sm:top-5">
+            {selected + 1} / {images.length}
+          </span>
+        )}
+
+        {images.length > 1 && (
+          <div className="absolute bottom-4 right-4 flex gap-2 sm:bottom-5 sm:right-5">
             <button
               aria-label="Imagen anterior"
               onClick={() => emblaApi?.scrollPrev()}
-              className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-md transition-transform hover:scale-105"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-brand-navy-dark transition-colors hover:border-brand-navy-dark hover:bg-brand-navy-dark hover:text-white"
             >
-              <ChevronLeft className="h-4 w-4" />
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
             </button>
             <button
               aria-label="Imagen siguiente"
               onClick={() => emblaApi?.scrollNext()}
-              className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-navy shadow-md transition-transform hover:scale-105"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-brand-navy-dark transition-colors hover:border-brand-navy-dark hover:bg-brand-navy-dark hover:text-white"
             >
-              <ChevronRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
             </button>
-          </>
+          </div>
         )}
       </div>
 
       {images.length > 1 && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto sm:w-20 sm:flex-col sm:overflow-visible">
           {images.map((src, i) => (
             <button
               key={src}
+              aria-label={`Ver imagen ${i + 1}`}
               onClick={() => emblaApi?.scrollTo(i)}
-              className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-white transition-colors ${
-                selected === i ? "border-brand-teal" : "border-border"
+              className={`stage relative h-20 w-20 shrink-0 rounded-md ring-1 ring-inset transition-all ${
+                selected === i ? "ring-2 ring-brand-navy-dark" : "ring-transparent opacity-70 hover:opacity-100"
               }`}
             >
-              <Image src={src} alt="" fill sizes="64px" className="object-contain p-1" />
+              <Image src={src} alt="" fill sizes="80px" className="object-contain p-2" />
             </button>
           ))}
         </div>

@@ -2,106 +2,247 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
-const HERO_IMAGE = "/flow/laminadora-hero.jpeg";
+const ease = [0.22, 1, 0.36, 1] as const;
+const wipe = [0.76, 0, 0.24, 1] as const;
+const DURATION = 6;
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
+const SLIDES = [
+  {
+    src: "/editorial/panaderia.jpg",
+    pos: "50% 50%",
+    label: "Hornos panaderos",
+    title: ["Hecho para durar", "generaciones."],
+    text: "Hornos de 2 a 6 cámaras en acero inoxidable, fabricados en nuestro taller de Armenia.",
+    href: "/productos/hornos-panaderos",
+    cta: "Ver hornos panaderos",
+  },
+  {
+    src: "/editorial/arepas.jpg",
+    pos: "50% 55%",
+    label: "Túneles para arepas",
+    title: ["Arepas a escala,", "sin parar."],
+    text: "Bandas de asado continuas para producir cientos de arepas por hora.",
+    href: "/productos/hornos-tipo-tunel",
+    cta: "Ver túneles",
+  },
+  {
+    src: "/editorial/asadero.jpg",
+    pos: "50% 50%",
+    label: "Hornos para pollos",
+    title: ["Asar a la vista,", "vender más."],
+    text: "Hornos en vidrio y acero que venden solos desde la vitrina de tu asadero.",
+    href: "/productos/hornos-para-pollos",
+    cta: "Ver hornos para pollos",
+  },
+  {
+    src: "/editorial/estudio.jpg",
+    pos: "62% 50%",
+    label: "Acero inoxidable",
+    title: ["Pieza por pieza,", "en nuestro taller."],
+    text: "Cortamos, doblamos y soldamos cada lámina en Armenia, Quindío.",
+    href: "/nosotros",
+    cta: "Conoce el taller",
+  },
+];
 
-export function Hero({
-  totalProducts,
-  totalCategories,
-}: {
-  totalProducts: number;
-  totalCategories: number;
-}) {
+/** Carrusel de fotos a pantalla completa: cortina entre fotos, titular por línea, pestañas con avance y gesto de arrastre. */
+export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const [dir, setDir] = useState<1 | -1>(1);
+  const [paused, setPaused] = useState(false);
+  const [tick, setTick] = useState(0); // reinicia la barra de avance
+  const startX = useRef<number | null>(null);
+
+  const go = useCallback((next: number, d?: 1 | -1) => {
+    setIndex((cur) => {
+      const n = (next + SLIDES.length) % SLIDES.length;
+      if (n === cur) return cur;
+      setPrev(cur);
+      setDir(d ?? (n > cur ? 1 : -1));
+      return n;
+    });
+    setTick((t) => t + 1);
+  }, []);
+  const next = useCallback(() => go(index + 1, 1), [go, index]);
+  const back = useCallback(() => go(index - 1, -1), [go, index]);
+
+  // Avance automático (se detiene con el mouse encima o con la pestaña oculta)
+  useEffect(() => {
+    if (paused || reduce) return;
+    const t = setTimeout(next, DURATION * 1000);
+    return () => clearTimeout(t);
+  }, [index, tick, paused, reduce, next]);
+
+  useEffect(() => {
+    const onVis = () => setPaused(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
+  // Parallax al bajar
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const imgY = useTransform(p, (v) => `${v * 25}%`);
+  const textY = useTransform(p, (v) => `${v * -30}%`);
+  const textOp = useTransform(p, (v) => 1 - clamp01(v / 0.6));
+
+  const slide = SLIDES[index];
+  const hidden = dir === 1 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)";
+
   return (
-    <section className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-brand-navy-dark">
-      <Image
-        src={HERO_IMAGE}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
-      {/* Overlay optimizado para móvil (oscuro abajo/texto) y escritorio (oscuro izquierda) */}
-      <div className="absolute inset-0 bg-brand-navy-dark/40 sm:bg-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/95 via-brand-navy-dark/70 to-transparent sm:bg-gradient-to-r sm:from-brand-navy-dark/95 sm:via-brand-navy-dark/50 sm:to-transparent" />
-
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 py-24 pb-32 sm:justify-center sm:px-6 sm:py-28 lg:px-8">
-        <div className="max-w-xl text-left">
-          <motion.span
-            initial="hidden"
-            animate="show"
-            custom={0}
-            variants={fadeUp}
-            className="inline-flex flex-wrap items-center rounded-full bg-white/15 px-4 py-1.5 text-[11px] font-medium leading-tight text-white/95 backdrop-blur-md sm:text-xs"
-          >
-            Fabricantes de Equipos Industriales · Armenia, Quindío
-          </motion.span>
-
-          <motion.h1
-            initial="hidden"
-            animate="show"
-            custom={1}
-            variants={fadeUp}
-            className="mt-5 font-heading text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:mt-6 sm:text-5xl lg:text-6xl"
-          >
-            Soluciones industriales para emprendedores
-          </motion.h1>
-
-          <motion.p
-            initial="hidden"
-            animate="show"
-            custom={2}
-            variants={fadeUp}
-            className="mt-4 max-w-lg text-base leading-snug text-white/90 sm:mt-5 sm:text-lg sm:leading-relaxed"
-          >
-            Tecnología industrial de alto rendimiento para hacer crecer tu negocio con calidad.
-            Hornos, freidoras, ollas y más de {totalProducts} equipos en {totalCategories}{" "}
-            categorías.
-          </motion.p>
-
-          <motion.div
-            initial="hidden"
-            animate="show"
-            custom={3}
-            variants={fadeUp}
-            className="mt-8 flex w-full flex-col gap-3 sm:mt-9 sm:w-auto sm:flex-row"
-          >
-            <Link
-              href="/productos"
-              className="group flex w-full items-center justify-center gap-2 rounded-full bg-brand-teal px-6 py-4 text-sm font-bold text-white transition-all hover:bg-brand-teal-dark hover:shadow-lg hover:shadow-brand-teal/25 sm:w-auto sm:px-8"
-            >
-              Ver catálogo completo
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <a
-              href={buildWhatsAppLink(
-                "Hola, quiero más información sobre los equipos de Industrias FECMO."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center justify-center rounded-full border border-white/40 bg-black/20 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:border-white/60 hover:bg-white/10 sm:w-auto sm:px-8"
-            >
-              Cotizar por WhatsApp
-            </a>
-          </motion.div>
-        </div>
+    <section
+      ref={ref}
+      aria-roledescription="carrusel"
+      aria-label="Equipos FECMO"
+      className="relative isolate h-[100svh] min-h-[640px] select-none overflow-hidden bg-brand-navy-dark text-white"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onPointerDown={(e) => (startX.current = e.clientX)}
+      onPointerUp={(e) => {
+        if (startX.current === null) return;
+        const dx = e.clientX - startX.current;
+        startX.current = null;
+        if (Math.abs(dx) > 60) (dx < 0 ? next : back)();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "ArrowRight") next();
+        if (e.key === "ArrowLeft") back();
+      }}
+    >
+      {/* Precarga */}
+      <div aria-hidden="true" className="pointer-events-none absolute h-px w-px overflow-hidden opacity-0">
+        {SLIDES.map((s) => (
+          <Image key={s.src} src={s.src} alt="" width={1600} height={900} priority sizes="100vw" />
+        ))}
       </div>
 
-      {/* Transicion suave hacia el contenido */}
-      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-b from-transparent to-background" />
+      {/* Fotos */}
+      <motion.div className="absolute inset-0 -z-20" style={reduce ? undefined : { y: imgY }}>
+        {prev !== null && prev !== index && (
+          <div className="absolute inset-0">
+            <Image src={SLIDES[prev].src} alt="" fill sizes="100vw" className="scale-[1.08] object-cover" style={{ objectPosition: SLIDES[prev].pos }} />
+          </div>
+        )}
+        <motion.div
+          key={`${slide.src}-${tick}`}
+          initial={prev === null || reduce ? false : { clipPath: hidden }}
+          animate={{ clipPath: "inset(0 0 0 0%)" }}
+          transition={{ duration: 1.25, ease: wipe }}
+          className="absolute inset-0"
+        >
+          <motion.div
+            initial={reduce ? false : { scale: prev === null ? 1.18 : 1.3, x: prev === null ? 0 : dir * 60 }}
+            animate={{ scale: 1.08, x: 0 }}
+            transition={{ duration: DURATION + 1.5, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-0"
+          >
+            <Image src={slide.src} alt={slide.label} fill priority={index === 0} sizes="100vw" className="object-cover" style={{ objectPosition: slide.pos }} />
+          </motion.div>
+        </motion.div>
+      </motion.div>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark/85 via-brand-navy-dark/10 to-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy-dark/45 via-transparent to-transparent" />
+
+      {/* Texto de cada foto */}
+      <motion.div style={reduce ? undefined : { y: textY, opacity: textOp }} className="absolute inset-x-0 bottom-[150px] sm:bottom-[170px]">
+        <div className="wrap">
+          <AnimatePresence mode="wait">
+            <motion.div key={slide.label} exit={{ opacity: 0, y: -16, transition: { duration: 0.35 } }}>
+              <div className="overflow-hidden">
+                <motion.p initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 0.8, delay: 0.35, ease }} className="lbl text-white/75">
+                  {String(index + 1).padStart(2, "0")} — {slide.label}
+                </motion.p>
+              </div>
+              <h1 className="t-giant mt-4 max-w-[15ch] text-[clamp(2.7rem,7.4vw,7.5rem)]" aria-live="polite">
+                {slide.title.map((line, i) => (
+                  <span key={line} className="block overflow-hidden pb-[0.06em]">
+                    <motion.span
+                      className="block"
+                      initial={{ y: "110%" }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 1.1, delay: 0.45 + i * 0.1, ease }}
+                    >
+                      {line}
+                    </motion.span>
+                  </span>
+                ))}
+              </h1>
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.75, ease }}
+                className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-10"
+              >
+                <p className="max-w-sm text-[16px] leading-relaxed text-white/80">{slide.text}</p>
+                <Link href={slide.href} className="btn-lux btn-lux-white self-start sm:self-auto" onPointerDown={(e) => e.stopPropagation()}>
+                  {slide.cta}
+                </Link>
+              </motion.div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </motion.div>
+
+      {/* Pestañas con avance + flechas */}
+      <div className="absolute inset-x-0 bottom-0 border-t border-white/15 bg-brand-navy-dark/20 backdrop-blur-md">
+        <div className="wrap flex items-stretch">
+          <div className="grid flex-1 grid-cols-4">
+            {SLIDES.map((s, i) => (
+              <button
+                key={s.src}
+                type="button"
+                onClick={() => go(i)}
+                onPointerDown={(e) => e.stopPropagation()}
+                aria-label={`Ver ${s.label}`}
+                aria-current={i === index}
+                className="group relative py-5 pr-4 text-left sm:py-6"
+              >
+                <span className="absolute inset-x-0 top-0 h-[2px] bg-white/15" />
+                {i === index && (
+                  <motion.span
+                    key={`bar-${index}-${tick}-${paused}`}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: paused || reduce ? 0.12 : 1 }}
+                    transition={{ duration: paused || reduce ? 0.4 : DURATION, ease: "linear" }}
+                    className="absolute inset-x-0 top-0 h-[2px] origin-left bg-brand-teal"
+                  />
+                )}
+                <span className={`lbl block transition-colors ${i === index ? "text-white" : "text-white/45 group-hover:text-white/80"}`}>
+                  {String(i + 1).padStart(2, "0")}
+                  <span className="ml-3 hidden md:inline">{s.label}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="ml-4 flex items-center gap-2 border-l border-white/15 pl-4 sm:ml-8 sm:pl-8">
+            <button
+              type="button"
+              onClick={back}
+              onPointerDown={(e) => e.stopPropagation()}
+              aria-label="Foto anterior"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-colors hover:border-white hover:bg-white hover:text-brand-navy-dark"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              onPointerDown={(e) => e.stopPropagation()}
+              aria-label="Foto siguiente"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 transition-colors hover:border-white hover:bg-white hover:text-brand-navy-dark"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,12 +1,28 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { ProductCard } from "@/components/products/ProductCard";
 import type { Product } from "@/lib/types";
 
 type SortKey = "relevancia" | "precio-asc" | "precio-desc" | "nombre";
 
-export function ProductGrid({ products }: { products: Product[] }) {
+const SORT_LABELS: Record<SortKey, string> = {
+  relevancia: "Destacados",
+  "precio-asc": "Precio: menor a mayor",
+  "precio-desc": "Precio: mayor a menor",
+  nombre: "Nombre A–Z",
+};
+
+export function ProductGrid({
+  products,
+  showCategory = true,
+  emptyText = "No hay productos en esta categoría todavía.",
+}: {
+  products: Product[];
+  showCategory?: boolean;
+  emptyText?: string;
+}) {
   const [sort, setSort] = useState<SortKey>("relevancia");
 
   const sorted = useMemo(() => {
@@ -17,7 +33,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
       case "precio-desc":
         return list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
       case "nombre":
-        return list.sort((a, b) => a.title.localeCompare(b.title));
+        return list.sort((a, b) => a.title.localeCompare(b.title, "es"));
       default:
         return list;
     }
@@ -25,30 +41,34 @@ export function ProductGrid({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">
-          {products.length} producto{products.length !== 1 ? "s" : ""}
+      <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
+        <p className="text-[14px] text-ink-2">
+          {products.length} {products.length === 1 ? "equipo" : "equipos"}
         </p>
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value as SortKey)}
-          className="rounded-full border border-border bg-white px-4 py-2 text-sm text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-teal"
-        >
-          <option value="relevancia">Relevancia</option>
-          <option value="precio-asc">Precio: menor a mayor</option>
-          <option value="precio-desc">Precio: mayor a menor</option>
-          <option value="nombre">Nombre A-Z</option>
-        </select>
+        <label className="relative flex items-center gap-2 text-[13.5px] text-ink">
+          <span className="hidden text-ink-2 sm:inline">Ordenar por</span>
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as SortKey)}
+            className="cursor-pointer appearance-none rounded-full border border-line bg-white py-2 pl-4 pr-9 text-[14px] font-medium text-brand-navy-dark focus:border-brand-navy-dark focus:outline-none"
+            aria-label="Ordenar productos"
+          >
+            {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
+              <option key={k} value={k}>
+                {SORT_LABELS[k]}
+              </option>
+            ))}
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-3.5 h-3.5 w-3.5 text-ink-2" />
+        </label>
       </div>
 
       {sorted.length === 0 ? (
-        <p className="py-16 text-center text-sm text-muted-foreground">
-          No hay productos en esta categoría todavía.
-        </p>
+        <p className="py-20 text-center text-[15px] text-ink-2">{emptyText}</p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:gap-y-12">
           {sorted.map((product, i) => (
-            <ProductCard key={product.id} product={product} index={i} />
+            <ProductCard key={product.id} product={product} priority={i < 3} showCategory={showCategory} />
           ))}
         </div>
       )}

@@ -1,8 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import type { Category } from "@/lib/types";
 
 export function CategoryCard({
@@ -15,38 +13,28 @@ export function CategoryCard({
   index?: number;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, delay: Math.min(index, 8) * 0.05 }}
-    >
-      <Link
-        href={`/productos/${category.slug}`}
-        className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-white transition-all hover:-translate-y-1 hover:border-brand-teal/40 hover:shadow-lg hover:shadow-brand-navy/10"
-      >
-        <div className="relative aspect-square w-full overflow-hidden bg-white">
-          {image ? (
-            <Image
-              src={image}
-              alt={category.name}
-              fill
-              sizes="(max-width: 768px) 50vw, 25vw"
-              className="object-contain p-6 transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
-              Sin imagen
-            </div>
-          )}
-        </div>
-        <div className="p-4">
-          <p className="font-heading text-sm font-semibold text-brand-navy">{category.name}</p>
-          <p className="text-xs text-muted-foreground">
-            {category.count} producto{category.count !== 1 ? "s" : ""}
-          </p>
-        </div>
-      </Link>
-    </motion.div>
+    <Link href={`/productos/${category.slug}`} className="group flex flex-col">
+      <div className="stage aspect-square rounded-md">
+        {image ? (
+          <Image
+            src={image}
+            alt={category.name}
+            fill
+            sizes="(max-width: 768px) 50vw, 25vw"
+            className="object-contain p-[14%] transition-transform duration-[900ms] ease-out-quint group-hover:scale-[1.05]"
+          />
+        ) : null}
+        <span className="absolute left-3 top-3 font-mono text-[10px] tracking-[0.12em] text-ink-3 sm:left-4 sm:top-4">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+      <div className="mt-3 flex items-baseline justify-between gap-3 border-b border-line pb-3">
+        <p className="font-heading text-[17px] font-semibold text-brand-navy sm:text-[19px]">{category.name}</p>
+        <span className="flex shrink-0 items-center gap-1 font-mono text-[11px] text-ink-3 transition-colors group-hover:text-ink">
+          {String(category.count).padStart(2, "0")}
+          <ArrowUpRight className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+        </span>
+      </div>
+    </Link>
   );
 }

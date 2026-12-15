@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Loader2, Lock } from "lucide-react";
 import { useCartStore } from "@/lib/cart-store";
 import { formatCOP } from "@/lib/products";
+import { prettyTitle } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { useMounted } from "@/lib/use-mounted";
+import { Breadcrumbs } from "@/components/site/PageIntro";
 
 type FormState = {
   name: string;
@@ -18,6 +21,14 @@ type FormState = {
 };
 
 const EMPTY_FORM: FormState = { name: "", document: "", phone: "", address: "", city: "" };
+
+const FIELDS: { key: keyof FormState; label: string; autoComplete: string; wide?: boolean; inputMode?: "numeric" | "tel" }[] = [
+  { key: "name", label: "Nombre completo", autoComplete: "name", wide: true },
+  { key: "document", label: "Cédula o NIT", autoComplete: "off", inputMode: "numeric" },
+  { key: "phone", label: "Teléfono", autoComplete: "tel", inputMode: "tel" },
+  { key: "address", label: "Dirección", autoComplete: "street-address", wide: true },
+  { key: "city", label: "Ciudad", autoComplete: "address-level2", wide: true },
+];
 
 export default function CheckoutClient() {
   const router = useRouter();
@@ -32,7 +43,7 @@ export default function CheckoutClient() {
     if (mounted && items.length === 0) router.replace("/carrito");
   }, [mounted, items.length, router]);
 
-  if (!mounted || items.length === 0) return null;
+  if (!mounted || items.length === 0) return <div className="min-h-[60vh]" />;
 
   const formValid = Object.values(form).every((v) => v.trim().length > 1);
 
@@ -64,94 +75,91 @@ export default function CheckoutClient() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
-      <h1 className="font-heading text-2xl font-bold text-brand-navy sm:text-3xl">Checkout</h1>
+    <div className="wrap pb-28 pt-32 sm:pt-36">
+      <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Carrito", href: "/carrito" }, { label: "Pago" }]} />
+      <h1 className="display mt-10 text-[clamp(2.5rem,5vw,4rem)] sm:mt-14">Finalizar pedido</h1>
 
-      <div className="mt-8 rounded-2xl border border-border bg-card p-6">
-        <h2 className="font-heading text-sm font-semibold text-brand-navy">Datos de envío</h2>
-        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <input
-            placeholder="Nombre completo"
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            className="rounded-lg border border-border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal sm:col-span-2"
-          />
-          <input
-            placeholder="Cédula o NIT"
-            value={form.document}
-            onChange={(e) => setForm((f) => ({ ...f, document: e.target.value }))}
-            className="rounded-lg border border-border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal"
-          />
-          <input
-            placeholder="Teléfono"
-            value={form.phone}
-            onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-            className="rounded-lg border border-border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal"
-          />
-          <input
-            placeholder="Dirección"
-            value={form.address}
-            onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))}
-            className="rounded-lg border border-border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal sm:col-span-2"
-          />
-          <input
-            placeholder="Ciudad"
-            value={form.city}
-            onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))}
-            className="rounded-lg border border-border px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal sm:col-span-2"
-          />
-        </div>
+      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <section className="lg:col-span-7">
+          <div className="flex items-baseline justify-between border-b border-ink pb-3">
+            <h2 className="text-[19px] font-medium tracking-[-0.02em] text-ink">Datos de envío</h2>
+            <span className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink-3">01</span>
+          </div>
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {FIELDS.map((f) => (
+              <label key={f.key} className={`flex flex-col gap-2 ${f.wide ? "sm:col-span-2" : ""}`}>
+                <span className="text-[14px] font-medium text-brand-navy-dark">{f.label}</span>
+                <input
+                  className="field"
+                  value={form[f.key]}
+                  autoComplete={f.autoComplete}
+                  inputMode={f.inputMode}
+                  onChange={(e) => setForm((prev) => ({ ...prev, [f.key]: e.target.value }))}
+                />
+              </label>
+            ))}
+          </div>
+        </section>
+
+        <aside className="lg:col-span-5">
+          <div className="rounded-md bg-paper-3 p-6 ring-1 ring-line sm:p-8 lg:sticky lg:top-28">
+            <div className="flex items-baseline justify-between">
+              <p className="eyebrow">Tu pedido</p>
+              <span className="font-heading text-[11.5px] font-semibold uppercase tracking-[0.12em] text-ink-3">02</span>
+            </div>
+            <ul className="mt-5 divide-y divide-line border-y border-line">
+              {items.map((item) => (
+                <li key={item.productId} className="flex items-center gap-4 py-4">
+                  <span className="stage relative h-14 w-14 shrink-0 rounded-md">
+                    {item.image && <Image src={item.image} alt="" fill sizes="56px" className="object-contain p-1.5" />}
+                  </span>
+                  <span className="flex-1 text-[14px] leading-snug text-ink">
+                    {prettyTitle(item.title)}
+                    <span className="block font-mono text-[11.5px] text-ink-3">× {item.quantity}</span>
+                  </span>
+                  <span className="font-mono text-[13px] text-ink">{formatCOP((item.price ?? 0) * item.quantity)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-5 flex items-baseline justify-between">
+              <span className="text-[15px] text-ink">Total</span>
+              <span className="text-[30px] font-bold tracking-[-0.035em] text-ink">{formatCOP(totalPrice)}</span>
+            </div>
+
+            {!wompiUnavailable ? (
+              <>
+                <button disabled={!formValid || loading} onClick={handlePay} className="btn-lux btn-lux-dark mt-6 w-full">
+                  {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-3.5 w-3.5" strokeWidth={1.8} />}
+                  Pagar con Wompi
+                </button>
+                {!formValid && <p className="mt-3 text-center text-[12.5px] text-ink-3">Completa tus datos de envío para continuar.</p>}
+              </>
+            ) : (
+              <div className="mt-6 rounded-md bg-paper-2 p-5">
+                <p className="text-[14px] leading-relaxed text-ink">
+                  Los pagos en línea se están activando. Mientras tanto, confirma tu pedido por WhatsApp y te ayudamos a completar la
+                  compra.
+                </p>
+                <a
+                  href={buildWhatsAppLink(whatsappSummary())}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn mt-4 w-full bg-[#25D366] text-white hover:bg-[#128C4A]"
+                >
+                  Confirmar pedido por WhatsApp <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            )}
+
+            <p className="mt-5 text-center text-[12.5px] text-ink-3">
+              ¿Prefieres cotizar antes de pagar?{" "}
+              <Link href="/contacto" className="link-u text-ink">
+                Contáctanos
+              </Link>
+            </p>
+          </div>
+        </aside>
       </div>
-
-      <div className="mt-6 rounded-2xl border border-border bg-card p-6">
-        <h2 className="font-heading text-sm font-semibold text-brand-navy">Resumen del pedido</h2>
-        <ul className="mt-3 divide-y divide-border">
-          {items.map((item) => (
-            <li key={item.productId} className="flex justify-between py-2 text-sm text-brand-navy">
-              <span>{item.title} × {item.quantity}</span>
-              <span>{formatCOP((item.price ?? 0) * item.quantity)}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-3 flex justify-between border-t border-border pt-3 text-base font-bold text-brand-navy">
-          <span>Total</span>
-          <span>{formatCOP(totalPrice)}</span>
-        </div>
-      </div>
-
-      {!wompiUnavailable ? (
-        <button
-          disabled={!formValid || loading}
-          onClick={handlePay}
-          className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-brand-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-teal hover:text-brand-navy-dark disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-          Pagar con Wompi
-        </button>
-      ) : (
-        <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-center">
-          <p className="text-sm text-amber-900">
-            Los pagos en línea se están activando. Mientras tanto, confirma tu pedido directamente
-            por WhatsApp y te ayudamos a completar la compra.
-          </p>
-          <a
-            href={buildWhatsAppLink(whatsappSummary())}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-semibold text-white"
-          >
-            <MessageCircle className="h-4 w-4" />
-            Confirmar pedido por WhatsApp
-          </a>
-        </div>
-      )}
-
-      <p className="mt-4 text-center text-xs text-muted-foreground">
-        ¿Prefieres cotizar antes de pagar?{" "}
-        <Link href="/contacto" className="text-brand-teal-dark hover:underline">
-          Contáctanos
-        </Link>
-      </p>
     </div>
   );
 }

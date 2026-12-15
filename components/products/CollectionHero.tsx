@@ -1,0 +1,58 @@
+import Image from "next/image";
+import { Breadcrumbs, type Crumb } from "@/components/site/PageIntro";
+import { LineReveal, RevealImage } from "@/components/site/Motion";
+import { Reveal } from "@/components/site/Reveal";
+
+/** Encabezado de colección: foto de ambiente a pantalla completa, o el equipo en grande sobre blanco. */
+export function CollectionHero({
+  crumbs,
+  label,
+  title,
+  lead,
+  image,
+  productImage,
+}: {
+  crumbs: Crumb[];
+  label: string;
+  title: string;
+  lead: string;
+  image?: string;
+  productImage?: string | null;
+}) {
+  if (image) {
+    return (
+      <header className="relative isolate flex h-[82svh] min-h-[560px] items-end overflow-hidden text-white">
+        <RevealImage src={image} priority className="absolute inset-0 -z-20" parallax={8} />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-navy-dark/90 via-brand-navy-dark/25 to-brand-navy-dark/20" />
+        <div className="wrap w-full pb-12 sm:pb-16">
+          <Breadcrumbs items={crumbs} light />
+          <p className="lbl mt-8 text-white/70">{label}</p>
+          <LineReveal as="h1" immediate delay={0.4} lines={[title]} className="t-giant mt-3 text-white" />
+          <Reveal delay={0.3} y={14}>
+            <p className="mt-5 max-w-lg text-[16.5px] leading-relaxed text-white/80">{lead}</p>
+          </Reveal>
+        </div>
+      </header>
+    );
+  }
+
+  return (
+    <header className="relative overflow-hidden bg-white pt-28">
+      <div className="wrap grid min-h-[64svh] grid-cols-1 items-end gap-10 pb-12 lg:grid-cols-12">
+        <div className="lg:col-span-6 lg:pb-10">
+          <Breadcrumbs items={crumbs} />
+          <p className="lbl mt-10 text-ink-3">{label}</p>
+          <LineReveal as="h1" immediate delay={0.4} lines={[title]} className="t-giant mt-3 text-brand-navy-dark" />
+          <Reveal delay={0.3} y={14}>
+            <p className="mt-5 max-w-md text-[16.5px] leading-relaxed text-ink-2">{lead}</p>
+          </Reveal>
+        </div>
+        {productImage && (
+          <Reveal delay={0.35} y={40} className="relative aspect-square w-full lg:col-span-6">
+            <Image src={productImage} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain" />
+          </Reveal>
+        )}
+      </div>
+    </header>
+  );
+}
