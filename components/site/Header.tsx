@@ -417,7 +417,7 @@ export function Header({ categories, images, fromPrices }: Props) {
                     </div>
                   </div>
                   <div>
-                    <p className="lbl text-ink-3">Sede</p>
+                    <p className="lbl text-ink-3">Tienda</p>
                     <p className="mt-2 text-ink-2">Cra 19a #17-24<br />Armenia, Quindío</p>
                   </div>
                   <div>

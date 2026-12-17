@@ -9,7 +9,7 @@ import { LineReveal, RevealImage, ScrollWords } from "@/components/site/Motion";
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "Industrias FECMO — Equipos industriales para emprendedores y empresas del sector de alimentos en Colombia: asesoría, venta, envío y garantía, desde Armenia, Quindío.",
+    "Industrias FECMO — Equipos industriales para emprendedores y empresas del sector de alimentos en Colombia: asesoría, venta, envío y garantía, con tienda en Armenia, Quindío.",
   alternates: { canonical: "/nosotros" },
 };
 
