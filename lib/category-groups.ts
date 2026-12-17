@@ -38,7 +38,7 @@ export const CATEGORY_GROUPS: CategoryGroup[] = [
   {
     name: "Procesamiento",
     short: "Procesamiento",
-    blurb: "Molinos, procesadores de carnes, licuadoras y deshidratadores.",
+    blurb: "Laminadoras de arepas, molinos, procesadores de carnes, licuadoras y deshidratadores.",
     image: "/editorial/molino-industrial.jpg",
     slugs: ["molinos", "procesadores-de-carnes", "licuadoras", "deshidratadores"],
   },

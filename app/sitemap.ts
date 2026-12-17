@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllCategories, getAllProducts } from "@/lib/products";
 import { isLegalReady, SITE_URL } from "@/lib/company";
+import { FEATURED } from "@/lib/featured";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/nosotros`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/contacto`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
   ];
+  pages.push({ url: `${SITE_URL}${FEATURED.href}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 });
   for (const c of getAllCategories()) {
     pages.push({ url: `${SITE_URL}/productos/${c.slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   }

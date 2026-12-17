@@ -14,6 +14,7 @@ import { searchProducts } from "@/lib/search";
 import { formatCOP } from "@/lib/products";
 import { normalize, prettyTitle, productHref, productSubtitle } from "@/lib/format";
 import { useSearchStore } from "@/lib/search-store";
+import { FEATURED, matchesFeatured } from "@/lib/featured";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 const products = productsData as unknown as Product[];
@@ -193,6 +194,20 @@ export function SearchDialog() {
                     ))}
                   </div>
                 </div>
+              ) : results.length === 0 && matchesFeatured(query) ? (
+                <div className="p-5 sm:p-6">
+                  <button onClick={() => go(FEATURED.href)} className="group flex w-full items-center gap-4 rounded-2xl border border-line p-3 text-left transition-colors hover:border-brand-navy-dark">
+                    <span className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl">
+                      <Image src={FEATURED.image} alt="" fill sizes="112px" className="object-cover" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-navy">{FEATURED.badge}</span>
+                      <span className="block font-heading text-[19px] font-semibold leading-tight text-brand-navy-dark">{FEATURED.name}</span>
+                      <span className="block text-[13px] text-ink-3">Asesoría y cotización según tu producción</span>
+                    </span>
+                    <ArrowRight className="h-5 w-5 shrink-0 text-brand-navy-dark transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
               ) : results.length === 0 ? (
                 <div className="px-6 py-14 text-center">
                   <p className="headline text-2xl">Sin resultados para “{query}”</p>
@@ -210,8 +225,17 @@ export function SearchDialog() {
                 </div>
               ) : (
                 <div className="py-3">
-                  {matchedCategories.length > 0 && (
+                  {(matchedCategories.length > 0 || matchesFeatured(query)) && (
                     <div className="flex flex-wrap gap-2 px-5 pb-3 pt-1 sm:px-6">
+                      {matchesFeatured(query) && (
+                        <button
+                          onClick={() => go(FEATURED.href)}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-brand-teal px-3.5 py-1.5 text-[13px] font-medium text-brand-navy-dark transition-colors hover:bg-brand-navy-dark hover:text-white"
+                        >
+                          {FEATURED.name}
+                          <span className="text-[10px] uppercase tracking-[0.08em] opacity-70">{FEATURED.badge}</span>
+                        </button>
+                      )}
                       {matchedCategories.map((c) => (
                         <button
                           key={c.slug}

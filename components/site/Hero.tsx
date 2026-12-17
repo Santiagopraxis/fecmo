@@ -14,6 +14,15 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 const SLIDES = [
   {
+    src: "/editorial/laminadora-arepas.jpg",
+    pos: "60% 50%",
+    label: "Laminadoras de arepas",
+    title: ["Nuestra estrella:", "la laminadora."],
+    text: "Lámina pareja y arepas del mismo tamaño, una tras otra. Fabricada en nuestro taller de Armenia.",
+    href: "/productos/laminadoras-de-arepas",
+    cta: "Ver laminadoras",
+  },
+  {
     src: "/editorial/panaderia.jpg",
     pos: "50% 50%",
     label: "Hornos panaderos",
@@ -40,15 +49,7 @@ const SLIDES = [
     href: "/productos/hornos-para-pollos",
     cta: "Ver hornos para pollos",
   },
-  {
-    src: "/editorial/estudio.jpg",
-    pos: "62% 50%",
-    label: "Acero inoxidable",
-    title: ["Pieza por pieza,", "en nuestro taller."],
-    text: "Cortamos, doblamos y soldamos cada lámina en Armenia, Quindío.",
-    href: "/nosotros",
-    cta: "Conoce el taller",
-  },
+
 ];
 
 /** Carrusel de fotos a pantalla completa: cortina entre fotos, titular por línea, pestañas con avance y gesto de arrastre. */

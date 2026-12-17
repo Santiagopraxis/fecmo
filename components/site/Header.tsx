@@ -10,6 +10,7 @@ import { CartButton } from "@/components/site/CartButton";
 import { SearchDialog } from "@/components/search/SearchDialog";
 import { ProductShot } from "@/components/products/ProductShot";
 import { CATEGORY_GROUPS } from "@/lib/category-groups";
+import { FEATURED } from "@/lib/featured";
 import { useSearchStore } from "@/lib/search-store";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import type { Category } from "@/lib/types";
@@ -25,6 +26,22 @@ type Props = {
   images: Record<string, string | null>;
   fromPrices: Record<string, number | null>;
 };
+
+/** Tarjeta del equipo estrella: va primero dentro de su familia en el súper menú. */
+function FeaturedCard({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link href={FEATURED.href} onClick={onClick} className="group block">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+        <Image src={FEATURED.image} alt="" fill sizes="240px" className="object-cover transition-transform duration-700 ease-out-quint group-hover:scale-[1.06]" />
+        <span className="absolute left-2.5 top-2.5 rounded-full bg-brand-teal px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand-navy-dark">
+          {FEATURED.badge}
+        </span>
+      </div>
+      <p className="mt-2.5 text-[14.5px] font-medium leading-tight text-brand-navy-dark">{FEATURED.name}</p>
+      <p className="mt-0.5 text-[12.5px] text-ink-3">Asesoría y cotización</p>
+    </Link>
+  );
+}
 
 export function Header({ categories, images, fromPrices }: Props) {
   const pathname = usePathname();
@@ -163,6 +180,14 @@ export function Header({ categories, images, fromPrices }: Props) {
 
           {/* Familias (pantallas grandes y barra abierta) */}
           <nav className={`hidden items-center ${compact && mega === null ? "" : "xl:flex"}`} aria-label="Familias de equipos">
+            <Link
+              href={FEATURED.href}
+              onMouseEnter={scheduleClose}
+              className={`${navLink} flex items-center gap-1.5 ${pathname === FEATURED.href ? "text-brand-navy-dark" : "text-brand-navy-dark hover:bg-brand-navy-dark/[0.06]"}`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
+              {FEATURED.short}
+            </Link>
             {CATEGORY_GROUPS.map((g, i) => (
               <button
                 key={g.name}
@@ -195,6 +220,10 @@ export function Header({ categories, images, fromPrices }: Props) {
               Equipos
               <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-300 ${mega !== null ? "rotate-180" : ""}`} strokeWidth={2} />
             </button>
+            <Link href={FEATURED.href} onMouseEnter={scheduleClose} className={`${navLink} flex items-center gap-1.5 text-brand-navy-dark`}>
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
+              {FEATURED.short}
+            </Link>
             <Link href="/nosotros" onMouseEnter={scheduleClose} className={`${navLink} text-ink-2 hover:text-brand-navy-dark`}>
               Nosotros
             </Link>
@@ -297,6 +326,7 @@ export function Header({ categories, images, fromPrices }: Props) {
                     transition={{ duration: 0.3, ease }}
                     className="grid grid-cols-4 gap-x-4 gap-y-5"
                   >
+                    {CATEGORY_GROUPS[mega].name === FEATURED.group && <FeaturedCard />}
                     {CATEGORY_GROUPS[mega].slugs.map((slug) => (
                       <CategoryCard key={slug} slug={slug} />
                     ))}
@@ -411,6 +441,7 @@ export function Header({ categories, images, fromPrices }: Props) {
                     </Link>
                   </div>
                   <div className="mt-6 grid grid-cols-3 gap-x-5 gap-y-6 xl:grid-cols-4">
+                    {CATEGORY_GROUPS[menuFamily].name === FEATURED.group && <FeaturedCard onClick={() => setMenuOpen(false)} />}
                     {CATEGORY_GROUPS[menuFamily].slugs.map((slug) => (
                       <CategoryCard key={slug} slug={slug} />
                     ))}
@@ -442,6 +473,23 @@ export function Header({ categories, images, fromPrices }: Props) {
                       exit={{ opacity: 0, x: -24 }}
                       transition={{ duration: 0.28, ease }}
                     >
+                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, delay: 0.08, ease }}>
+                        <Link href={FEATURED.href} onClick={() => setMenuOpen(false)} className="relative mb-6 flex h-32 items-end overflow-hidden rounded-3xl p-4 sm:h-40">
+                          <Image src={FEATURED.image} alt="" fill sizes="(max-width: 640px) 100vw, 640px" className="object-cover" />
+                          <span className="absolute inset-0 bg-gradient-to-t from-brand-navy-dark/85 via-brand-navy-dark/25 to-transparent" />
+                          <span className="relative flex w-full items-end justify-between gap-3 text-white">
+                            <span>
+                              <span className="inline-block rounded-full bg-brand-teal px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand-navy-dark">
+                                {FEATURED.badge}
+                              </span>
+                              <span className="mt-1.5 block font-heading text-[22px] font-semibold leading-tight">{FEATURED.name}</span>
+                            </span>
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-brand-navy-dark">
+                              <ChevronRight className="h-4 w-4" strokeWidth={2} />
+                            </span>
+                          </span>
+                        </Link>
+                      </motion.div>
                       <p className="lbl text-ink-3">Equipos · {total}</p>
                       <ul className="mt-2 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
                         {CATEGORY_GROUPS.map((g, i) => {
@@ -515,6 +563,20 @@ export function Header({ categories, images, fromPrices }: Props) {
                       <h2 className="mt-3 font-heading text-[34px] font-semibold leading-none tracking-[-0.02em] text-brand-navy-dark">{CATEGORY_GROUPS[mobileFamily].name}</h2>
                       <p className="mt-2 text-[14px] leading-snug text-ink-2">{CATEGORY_GROUPS[mobileFamily].blurb}</p>
                       <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 sm:gap-x-6">
+                        {CATEGORY_GROUPS[mobileFamily].name === FEATURED.group && (
+                          <li className="border-b border-line">
+                            <Link href={FEATURED.href} onClick={() => setMenuOpen(false)} className="flex items-center gap-4 py-3">
+                              <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl">
+                                <Image src={FEATURED.image} alt="" fill sizes="64px" className="object-cover" />
+                              </span>
+                              <span className="min-w-0 flex-1">
+                                <span className="block text-[16px] font-semibold leading-snug text-brand-navy-dark">{FEATURED.name}</span>
+                                <span className="block text-[12.5px] font-medium text-brand-navy">{FEATURED.badge} · asesoría y cotización</span>
+                              </span>
+                              <ChevronRight className="h-4 w-4 shrink-0 text-ink-3" strokeWidth={2} />
+                            </Link>
+                          </li>
+                        )}
                         {CATEGORY_GROUPS[mobileFamily].slugs.map((slug, i) => {
                           const cat = bySlug.get(slug);
                           if (!cat) return null;

@@ -5,6 +5,7 @@ import { CATEGORY_GROUPS } from "@/lib/category-groups";
 import type { Category } from "@/lib/types";
 import { FooterCta } from "@/components/site/FooterCta";
 import { COMPANY, isLegalReady } from "@/lib/company";
+import { FEATURED } from "@/lib/featured";
 import { paymentsStatus } from "@/lib/wompi";
 
 export function Footer({ categories }: { categories: Category[] }) {
@@ -36,7 +37,14 @@ export function Footer({ categories }: { categories: Category[] }) {
             <div key={group.name} className="lg:col-span-2">
               <p className="font-heading text-[16px] font-semibold text-brand-navy-dark">{group.name}</p>
               <ul className="mt-4 space-y-2.5">
-                {group.slugs.slice(0, 5).map((slug) => {
+                {group.name === FEATURED.group && (
+                  <li>
+                    <Link href={FEATURED.href} className="text-[14.5px] font-medium text-brand-navy-dark transition-colors hover:text-brand-navy">
+                      {FEATURED.name}
+                    </Link>
+                  </li>
+                )}
+                {group.slugs.slice(0, group.name === FEATURED.group ? 4 : 5).map((slug) => {
                   const cat = bySlug.get(slug);
                   if (!cat) return null;
                   return (

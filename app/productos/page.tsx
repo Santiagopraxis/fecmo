@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { formatCOP, getAllCategories, getCategoryFromPrice, getCategoryImage } from "@/lib/products";
 import { CATEGORY_GROUPS } from "@/lib/category-groups";
+import { FEATURED } from "@/lib/featured";
 import { CollectionHero } from "@/components/products/CollectionHero";
 import { ProductShot } from "@/components/products/ProductShot";
 import { LineReveal } from "@/components/site/Motion";
@@ -53,6 +54,22 @@ export default function ProductosPage() {
         </div>
       </div>
 
+      {/* Equipo estrella */}
+      <section className="wrap pt-14 sm:pt-16">
+        <Link href={FEATURED.href} className="group relative flex min-h-[260px] items-end overflow-hidden rounded-3xl p-6 sm:min-h-[320px] sm:p-10">
+          <Image src={FEATURED.image} alt="" fill sizes="(max-width: 1280px) 100vw, 1280px" quality={90} className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]" />
+          <span className="absolute inset-0 bg-gradient-to-r from-brand-navy-dark/85 via-brand-navy-dark/40 to-transparent" />
+          <span className="relative max-w-md text-white">
+            <span className="inline-block rounded-full bg-brand-teal px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-navy-dark">{FEATURED.badge}</span>
+            <span className="mt-3 block font-heading text-[clamp(1.9rem,4vw,3.2rem)] font-semibold leading-[0.95]">{FEATURED.name}</span>
+            <span className="mt-3 block text-[15px] leading-snug text-white/85">{FEATURED.line}</span>
+            <span className="btn-lux btn-lux-white mt-5 inline-flex">
+              Ver laminadoras <ArrowRight className="h-4 w-4" />
+            </span>
+          </span>
+        </Link>
+      </section>
+
       <div className="pb-24">
         {CATEGORY_GROUPS.map((group) => {
           const cats = group.slugs.map((s) => bySlug.get(s)).filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -77,6 +94,20 @@ export default function ProductosPage() {
 
                 {/* Categorías */}
                 <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:col-span-8">
+                  {group.name === FEATURED.group && (
+                    <Reveal>
+                      <Link href={FEATURED.href} className="group block">
+                        <div className="relative aspect-square overflow-hidden rounded-2xl">
+                          <Image src={FEATURED.image} alt="" fill sizes="(max-width: 640px) 45vw, 22vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.05]" />
+                          <span className="absolute left-3 top-3 rounded-full bg-brand-teal px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-brand-navy-dark">
+                            {FEATURED.badge}
+                          </span>
+                        </div>
+                        <p className="mt-3 font-heading text-[17px] font-semibold leading-tight text-brand-navy-dark">{FEATURED.name}</p>
+                        <p className="mt-1 text-[13px] text-ink-3">Asesoría y cotización</p>
+                      </Link>
+                    </Reveal>
+                  )}
                   {cats.map((c, i) => {
                     const img = getCategoryImage(c.slug);
                     const from = getCategoryFromPrice(c.slug);
