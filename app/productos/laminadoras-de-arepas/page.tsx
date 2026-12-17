@@ -15,7 +15,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Laminadoras de arepas industriales",
   description:
-    "Laminadoras de arepas fabricadas por Industrias FECMO en Armenia, Quindío. Te asesoramos para elegir el modelo según tu producción diaria. Envíos a toda Colombia.",
+    "Laminadoras de arepas industriales en Industrias FECMO. Te asesoramos para elegir el modelo según tu producción diaria. Garantía y envíos a toda Colombia.",
   alternates: { canonical: FEATURED.href },
   openGraph: { images: [FEATURED.heroImage] },
 };
@@ -49,7 +49,7 @@ export default function LaminadorasPage() {
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Catálogo", href: "/productos" }, { label: FEATURED.short }]}
         label={FEATURED.badge}
         title={FEATURED.name}
-        lead="El corazón de una línea de arepas: lámina pareja, arepas del mismo tamaño y menos mano de obra. Fabricadas en nuestro taller de Armenia."
+        lead="El corazón de una línea de arepas: lámina pareja, arepas del mismo tamaño y menos mano de obra. Te asesoramos según tu producción."
         image={FEATURED.heroImage}
       />
 

@@ -68,7 +68,7 @@ export default function Home() {
         image="/editorial/horno-detalle.jpg"
         label="Acero inoxidable"
         title={["Acero que aguanta", "el ritmo de tu negocio."]}
-        text="Láminas cortadas, dobladas y soldadas en nuestro taller para trabajar todos los días, por años."
+        text="Equipos en acero inoxidable de fabricantes de confianza, elegidos para trabajar todos los días, por años."
         cta={{ href: "/productos/hornos-panaderos", label: "Ver hornos" }}
         secondary={{ href: "/productos/hornos-rotatorios-de-panaderia", label: "Rotatorios" }}
         align="bottom-left"
@@ -95,17 +95,17 @@ export default function Home() {
       {/* Manifiesto */}
       <section className="bg-brand-navy-dark py-28 text-white sm:py-40">
         <div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <p className="lbl text-white/50 lg:col-span-3">El taller</p>
+          <p className="lbl text-white/50 lg:col-span-3">Cómo trabajamos</p>
           <div className="lg:col-span-9">
             <ScrollWords
               className="font-heading text-[clamp(1.8rem,3.6vw,3.4rem)] font-medium leading-[1.12] tracking-[-0.02em]"
-              text="Cortamos, doblamos y soldamos cada lámina de acero en Armenia, Quindío. Hablas directo con quien fabrica tu equipo, y te acompañamos antes, durante y después de la compra."
+              text="Elegimos cada equipo con fabricantes de confianza y te ayudamos a escoger el que tu negocio necesita. Te asesoramos antes de comprar, te acompañamos en la entrega y te respaldamos después."
             />
             <Reveal delay={0.1} className="mt-12 grid grid-cols-2 gap-8 border-t border-white/15 pt-8 sm:grid-cols-4">
               {[
                 [String(total), "equipos en catálogo"],
                 [String(categories.length), "categorías"],
-                ["100%", "fabricación propia"],
+                ["1:1", "asesoría personalizada"],
                 ["COL", "envíos a todo el país"],
               ].map(([n, t]) => (
                 <div key={t}>
@@ -156,7 +156,7 @@ export default function Home() {
             <LineReveal lines={["Nuestra mayor", "fortaleza es", "nuestra gente."]} className="t-big mt-4 text-brand-navy-dark" />
             <Reveal delay={0.15}>
               <p className="mt-6 text-[16.5px] leading-relaxed text-ink">
-                Un equipo que te asesora antes de comprar, fabrica con cuidado y te respalda después. Así trabajamos para emprendedores y empresas de alimentos de toda Colombia.
+                Un equipo que te asesora antes de comprar, te acompaña en la entrega y te respalda después. Así trabajamos para emprendedores y empresas de alimentos de toda Colombia.
               </p>
               <Link href="/nosotros" className="btn-lux btn-lux-dark mt-9">
                 Conoce a FECMO

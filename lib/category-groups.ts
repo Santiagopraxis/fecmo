@@ -59,7 +59,7 @@ export const CATEGORY_GROUPS: CategoryGroup[] = [
   {
     name: "Importados",
     short: "Importados",
-    blurb: "Equipos importados que complementan nuestra fabricación.",
+    blurb: "Equipos importados seleccionados para tu negocio.",
     image: "/editorial/hero.jpg",
     slugs: ["importados"],
   },

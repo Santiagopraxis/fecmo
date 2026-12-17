@@ -21,7 +21,7 @@ export function Footer({ categories }: { categories: Category[] }) {
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
             <Image src="/brand/fecmo-logo.png" alt="Industrias FECMO" width={900} height={352} className="h-12 w-auto" />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-ink-2">
-              Fabricantes de equipos industriales para el sector de alimentos. Acero inoxidable, hecho en Armenia, Quindío.
+              Equipos industriales para el sector de alimentos: asesoría, venta y envío a toda Colombia, desde Armenia, Quindío.
             </p>
             <a
               href={buildWhatsAppLink("Hola, quiero más información sobre los equipos de Industrias FECMO.")}
@@ -60,7 +60,7 @@ export function Footer({ categories }: { categories: Category[] }) {
           ))}
 
           <div className="lg:col-span-2">
-            <p className="font-heading text-[16px] font-semibold text-brand-navy-dark">Taller</p>
+            <p className="font-heading text-[16px] font-semibold text-brand-navy-dark">Sede</p>
             <ul className="mt-4 space-y-2.5 text-[14.5px] text-ink-2">
               <li>
                 Cra 19a #17-24

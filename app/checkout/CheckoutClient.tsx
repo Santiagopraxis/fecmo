@@ -180,10 +180,10 @@ export default function CheckoutClient({
             <p>
               {deliveryDays ? (
                 <>
-                  Fabricamos tu equipo en nuestro taller de Armenia. Tiempo de fabricación y despacho: <b className="text-brand-navy-dark">hasta {deliveryDays} días hábiles</b> desde la confirmación del pago.
+                  Tiempo de alistamiento y despacho: <b className="text-brand-navy-dark">hasta {deliveryDays} días hábiles</b> desde la confirmación del pago.
                 </>
               ) : (
-                <>Fabricamos tu equipo en nuestro taller de Armenia y te confirmamos la fecha de entrega antes de cobrar.</>
+                <>Te confirmamos la fecha de entrega de tu equipo antes de cobrar.</>
               )}{" "}
               Envíos a toda Colombia.
             </p>

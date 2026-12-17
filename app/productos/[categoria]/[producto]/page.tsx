@@ -68,7 +68,6 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
     category: product.category,
     image: product.images.map((src) => `${SITE_URL}${src}`),
     description: specEntries.map(([k, v]) => `${prettyLabel(k)}: ${prettySpec(v)}`).join(". "),
-    ...(product.categorySlug === "importados" ? {} : { brand: { "@type": "Brand", name: "Industrias FECMO" }, manufacturer: { "@id": `${SITE_URL}/#organization` } }),
     ...(product.price
       ? {
           offers: {
@@ -189,7 +188,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
                   <Plus className="h-4 w-4 text-brand-navy-dark transition-transform duration-300 group-open:rotate-45" />
                 </summary>
                 <p className="pb-5 text-[14px] leading-relaxed text-ink-2">
-                  Despachamos desde nuestro taller en Armenia, Quindío, a cualquier ciudad de Colombia. El costo y el tiempo de envío dependen del destino y se confirman contigo antes de despachar.
+                  Enviamos a cualquier ciudad de Colombia. El costo y el tiempo de envío dependen del destino y se confirman contigo antes de despachar.
                 </p>
               </details>
               <details className="group border-b border-line">
@@ -198,7 +197,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
                   <Plus className="h-4 w-4 text-brand-navy-dark transition-transform duration-300 group-open:rotate-45" />
                 </summary>
                 <p className="pb-5 text-[14px] leading-relaxed text-ink-2">
-                  Respaldamos materiales y soldaduras de los equipos que fabricamos. Si tienes una duda de uso o mantenimiento, escríbenos por WhatsApp y te atiende el equipo del taller.
+                  Cada equipo tiene garantía por defectos de fabricación, y nosotros la gestionamos con el fabricante. Si tienes una duda de uso o mantenimiento, escríbenos por WhatsApp y te atiende un asesor.
                 </p>
               </details>
             </div>
@@ -208,9 +207,9 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
 
       <FullBleed
         image={mood}
-        label="Hecho en Armenia, Quindío"
-        title={["Fabricado en nuestro", "taller, pieza por pieza."]}
-        cta={{ href: "/nosotros", label: "Conoce el taller" }}
+        label="Asesoría FECMO"
+        title={["Te ayudamos a elegir", "el equipo correcto."]}
+        cta={{ href: "/contacto", label: "Hablar con un asesor" }}
         height="h-[85svh] min-h-[520px]"
         align="bottom-left"
       />

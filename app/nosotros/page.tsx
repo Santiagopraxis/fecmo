@@ -9,15 +9,15 @@ import { LineReveal, RevealImage, ScrollWords } from "@/components/site/Motion";
 export const metadata: Metadata = {
   title: "Nosotros",
   description:
-    "Industrias FECMO — Fabricantes de equipos industriales en Armenia, Quindío. Maquinaria para emprendedores y empresas del sector de alimentos en Colombia.",
+    "Industrias FECMO — Equipos industriales para emprendedores y empresas del sector de alimentos en Colombia: asesoría, venta, envío y garantía, desde Armenia, Quindío.",
   alternates: { canonical: "/nosotros" },
 };
 
 const VALUES = [
-  { n: "01", title: "Fabricantes directos", text: "Diseñamos y fabricamos cada equipo en acero, sin intermediarios." },
-  { n: "02", title: "Garantía real", text: "Respaldamos nuestros equipos con garantía en materiales y soldaduras." },
+  { n: "01", title: "Asesoría experta", text: "Te ayudamos a elegir el equipo según lo que produces hoy y lo que quieres producir mañana." },
+  { n: "02", title: "Garantía real", text: "Cada equipo tiene garantía, y nosotros la gestionamos por ti con el fabricante." },
   { n: "03", title: "Para emprendedores", text: "Acompañamos negocios de alimentos, desde una arepería de barrio hasta una panadería industrial." },
-  { n: "04", title: "Hechos en Colombia", text: "Fabricados en Armenia, Quindío, con envíos a todo el país." },
+  { n: "04", title: "Fabricantes de confianza", text: "Trabajamos con fabricantes nacionales y de importación que conocemos y respaldamos." },
 ];
 
 const TEAM = ["adrian.jpg", "Karine.jpg", "madre.jpg", "paola.jpg", "yo.jpg", "05.jpg", "08.jpg", "10.jpg", "paola2.jpg"];
@@ -40,7 +40,7 @@ export default function NosotrosPage() {
           <p className="lbl text-ink-3 lg:col-span-3">Quiénes somos</p>
           <ScrollWords
             className="font-heading text-[clamp(1.8rem,3.4vw,3.2rem)] font-medium leading-[1.14] tracking-[-0.02em] text-brand-navy-dark lg:col-span-9"
-            text="Fabricamos maquinaria para productores de arepas, panaderías y negocios de comida que necesitan equipos confiables para crecer. Cada equipo sale de nuestro taller, hecho por las mismas manos que te asesoran."
+            text="Ayudamos a productores de arepas, panaderías y negocios de comida a encontrar los equipos que necesitan para crecer. Elegimos cada máquina con fabricantes de confianza y te acompañamos antes, durante y después de la compra."
           />
         </div>
       </section>

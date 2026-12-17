@@ -59,14 +59,14 @@ export function Header({ categories, images, fromPrices }: Props) {
   const total = categories.reduce((s, c) => s + c.count, 0);
   const familyCount = (i: number) => CATEGORY_GROUPS[i].slugs.reduce((s, slug) => s + (bySlug.get(slug)?.count ?? 0), 0);
 
-  // Horario del taller en hora de Colombia: lunes a sábado, 8 a. m. – 5 p. m.
+  // Horario de atención en hora de Colombia: lunes a sábado, 8 a. m. – 5 p. m.
   useEffect(() => {
     const check = () => {
       const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short", hour: "numeric", hour12: false }).formatToParts(new Date());
       const day = parts.find((x) => x.type === "weekday")?.value ?? "";
       const hour = Number(parts.find((x) => x.type === "hour")?.value ?? 0);
       const isOpen = day !== "Sun" && hour >= 8 && hour < 17;
-      setWorkshop({ open: isOpen, text: isOpen ? "Taller abierto · hasta las 5 p. m." : "Taller cerrado · abrimos a las 8 a. m." });
+      setWorkshop({ open: isOpen, text: isOpen ? "Atendiendo ahora · hasta las 5 p. m." : "Fuera de horario · atendemos desde las 8 a. m." });
     };
     check();
     const t = setInterval(check, 60_000);
@@ -333,7 +333,7 @@ export function Header({ categories, images, fromPrices }: Props) {
                   </motion.div>
                 </div>
 
-                {/* Foto de la familia + estado del taller */}
+                {/* Foto de la familia + horario de atención */}
                 <div className="hidden flex-col gap-3 border-l border-line p-4 xl:flex">
                   <Link href={`/productos#${CATEGORY_GROUPS[mega].slugs[0]}`} className="group relative block flex-1 overflow-hidden rounded-2xl">
                     <AnimatePresence initial={false}>
@@ -417,7 +417,7 @@ export function Header({ categories, images, fromPrices }: Props) {
                     </div>
                   </div>
                   <div>
-                    <p className="lbl text-ink-3">Taller</p>
+                    <p className="lbl text-ink-3">Sede</p>
                     <p className="mt-2 text-ink-2">Cra 19a #17-24<br />Armenia, Quindío</p>
                   </div>
                   <div>

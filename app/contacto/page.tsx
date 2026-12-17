@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const INFO = [
-  { label: "Taller", lines: ["Cra 19a #17-24", "Armenia, Quindío, Colombia"] },
+  { label: "Sede", lines: ["Cra 19a #17-24", "Armenia, Quindío, Colombia"] },
   { label: "Horario", lines: ["Lunes a sábado", "8:00 a. m. – 5:00 p. m."] },
 ];
 

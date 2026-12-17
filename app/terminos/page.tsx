@@ -22,9 +22,8 @@ export default async function TerminosPage({ searchParams }: { searchParams: Pro
 
       <h2>2. Productos e información</h2>
       <p>
-        Los equipos que fabricamos se hacen en nuestro taller de Armenia, Quindío. Las fotos son de referencia; medidas, materiales y capacidades aparecen en la ficha
-        de cada producto. Los acabados pueden tener variaciones menores propias de la fabricación en acero. Los productos de la categoría &quot;Importados&quot; son de
-        terceros y los vendemos con la información de su fabricante.
+        FECMO vende equipos de fabricantes nacionales aliados y equipos importados. Las fotos son de referencia; medidas, materiales y capacidades aparecen en la
+        ficha de cada producto, con la información que entrega su fabricante. Los acabados pueden tener variaciones menores propias de la fabricación en acero.
       </p>
 
       <h2>3. Precios y vigencia de la oferta</h2>
@@ -42,9 +41,9 @@ export default async function TerminosPage({ searchParams }: { searchParams: Pro
         <li>Cuando Wompi aprueba el pago, te enviamos la confirmación por correo con tu número de pedido.</li>
       </ol>
 
-      <h2>5. Fabricación y entrega</h2>
+      <h2>5. Alistamiento y entrega</h2>
       <p>
-        El tiempo de fabricación y despacho es de hasta <V value={COMPANY.deliveryBusinessDays} label="días hábiles" /> días hábiles contados desde la aprobación del pago,
+        El tiempo de alistamiento y despacho es de hasta <V value={COMPANY.deliveryBusinessDays} label="días hábiles" /> días hábiles contados desde la aprobación del pago,
         y se informa antes de pagar. Si no podemos entregar en ese plazo, o el equipo no está disponible, te avisamos de inmediato; en ese caso puedes terminar la compra
         y te devolvemos la totalidad del dinero, sin descuentos, a más tardar en quince (15) días calendario. Envíos: <V value={COMPANY.shippingPolicy} label="política de envío" />
       </p>
