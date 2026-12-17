@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { League_Spartan, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -11,16 +11,20 @@ import { getAllCategories, getCategoryFromPrice, getCategoryImage } from "@/lib/
 import { SITE_URL } from "@/lib/company";
 import { jsonLdString, organizationJsonLd } from "@/lib/seo";
 
-const spartan = League_Spartan({
+// Tipografías de marca guardadas en el proyecto (licencia SIL OFL): la compilación ya no depende de
+// descargar Google Fonts, que hizo fallar despliegues cuando Google no respondió a tiempo.
+const spartan = localFont({
+  src: "./fonts/league-spartan-latin-var.woff2",
   variable: "--font-spartan",
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
