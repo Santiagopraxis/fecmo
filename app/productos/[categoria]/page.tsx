@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ categoria
     description:
       category.slug === "importados"
         ? `${category.count} equipos importados para negocios de alimentos, con garantía y envío a toda Colombia desde Industrias FECMO.`
-        : `${category.count} modelos de ${category.name.toLowerCase()} en acero inoxidable en Industrias FECMO. Asesoría, precios y envío a toda Colombia.`,
+        : `${category.count} modelos de ${category.name.toLowerCase()} fabricados sobre pedido por Industrias FECMO. Asesoría, precios y envío a toda Colombia.`,
     alternates: { canonical: `/productos/${category.slug}` },
     openGraph: { images: getCategoryImage(category.slug) ? [getCategoryImage(category.slug)!] : undefined },
   };
@@ -39,7 +39,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const lead =
     categoria === "importados"
       ? `${category.count} equipos importados seleccionados para negocios de alimentos, con envío a toda Colombia.`
-      : `${category.count} ${category.count === 1 ? "equipo" : "equipos"} de ${category.name.toLowerCase()} con asesoría y envío a toda Colombia.`;
+      : `${category.count} ${category.count === 1 ? "equipo" : "equipos"} de ${category.name.toLowerCase()} fabricados sobre pedido, con envío a toda Colombia.`;
 
   const crumbsLd = breadcrumbJsonLd([
     { name: "Inicio", path: "/" },

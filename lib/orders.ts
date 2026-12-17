@@ -136,7 +136,7 @@ export async function applyPaymentResult(t: {
       replyTo: order?.customer.email ?? t.customerEmail,
       subject: `${amountOk ? "✅ Pago aprobado" : "⚠️ Revisar pago"} · ${t.reference} · ${money}`,
       html: emailLayout(
-        amountOk ? "Pago aprobado: hay que alistar y despachar" : "Pago con diferencia de monto",
+        amountOk ? "Pago aprobado: hay que fabricar y despachar" : "Pago con diferencia de monto",
         `${warning}<p style="font-size:14px">Transacción Wompi <b>${esc(t.id)}</b> · ${esc(t.paymentMethod ?? "")}</p>${detail}`,
       ),
     });
@@ -152,7 +152,7 @@ export async function applyPaymentResult(t: {
           "¡Gracias por tu compra!",
           `<p style="font-size:15px;line-height:1.6">Hola ${esc(order?.customer.fullName.split(" ")[0] ?? "")}, tu pago de <b>${esc(money)}</b> fue aprobado. Tu número de pedido es <b>${esc(t.reference)}</b>.</p>
 ${order ? linesTable(order.lines, order.totalInCents) : ""}
-<p style="font-size:15px;line-height:1.6">${days ? `El tiempo de alistamiento y despacho es de hasta <b>${days} días hábiles</b>. ` : ""}Te escribiremos por WhatsApp para coordinar la entrega. Si tienes dudas, responde este correo o escríbenos al ${esc(COMPANY.phoneDisplay)}.</p>`,
+<p style="font-size:15px;line-height:1.6">${days ? `El tiempo de fabricación y despacho es de hasta <b>${days} días hábiles</b>. ` : ""}Te escribiremos por WhatsApp para coordinar la entrega. Si tienes dudas, responde este correo o escríbenos al ${esc(COMPANY.phoneDisplay)}.</p>`,
         ),
       });
     }

@@ -17,16 +17,16 @@ export default async function EnviosPage({ searchParams }: { searchParams: Promi
     <LegalPage title="Envíos, garantía y devoluciones" draft={draft}>
       <h2>Envíos</h2>
       <p>
-        Despachamos a toda Colombia. Tiempo de alistamiento y despacho: hasta <V value={COMPANY.deliveryBusinessDays} label="días hábiles" /> días
+        Despachamos a toda Colombia. Tiempo de fabricación y despacho: hasta <V value={COMPANY.deliveryBusinessDays} label="días hábiles" /> días
         hábiles desde la aprobación del pago. <V value={COMPANY.shippingPolicy} label="quién paga el envío y cómo se calcula" />
       </p>
       <p>Al recibir, revisa el equipo frente al transportador. Si llega golpeado o incompleto, déjalo anotado en la guía y escríbenos el mismo día con fotos.</p>
 
       <h2>Garantía</h2>
       <p>
-        Los equipos que vende FECMO tienen garantía de <V value={COMPANY.warrantyMonths} label="meses" /> meses contados desde la entrega, por defectos de fabricación
+        Los equipos fabricados por FECMO tienen garantía de <V value={COMPANY.warrantyMonths} label="meses" /> meses contados desde la entrega, por defectos de fabricación
         y materiales. La garantía cubre la reparación sin costo y, si el defecto se repite o no se puede reparar, el cambio del equipo o la devolución del dinero, según la
-        ley. FECMO recibe tu solicitud y gestiona la garantía con el fabricante por ti.
+        ley. Los equipos importados tienen la garantía que indique su fabricante, y FECMO te acompaña para hacerla efectiva.
       </p>
       <h3>La garantía no cubre</h3>
       {exclusions && exclusions.length ? (

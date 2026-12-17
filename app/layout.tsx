@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     template: "%s | Industrias FECMO",
   },
   description:
-    "Equipos industriales para el sector de alimentos en Colombia: laminadoras de arepas, hornos, freidoras, molinos, túneles para arepas, estufas y más. Asesoría, garantía y envíos a todo el país.",
+    "Fabricantes de maquinaria industrial sobre pedido para el sector de alimentos en Colombia: laminadoras de arepas, hornos, freidoras, molinos, túneles para arepas, estufas y más. Asesoría, garantía y envíos a todo el país.",
   openGraph: {
     type: "website",
     locale: "es_CO",

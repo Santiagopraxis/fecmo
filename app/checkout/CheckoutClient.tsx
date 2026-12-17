@@ -180,10 +180,10 @@ export default function CheckoutClient({
             <p>
               {deliveryDays ? (
                 <>
-                  Tiempo de alistamiento y despacho: <b className="text-brand-navy-dark">hasta {deliveryDays} días hábiles</b> desde la confirmación del pago.
+                  Fabricamos tu equipo sobre pedido. Tiempo de fabricación y despacho: <b className="text-brand-navy-dark">hasta {deliveryDays} días hábiles</b> desde la confirmación del pago.
                 </>
               ) : (
-                <>Te confirmamos la fecha de entrega de tu equipo antes de cobrar.</>
+                <>Fabricamos tu equipo sobre pedido y te confirmamos la fecha de entrega antes de cobrar.</>
               )}{" "}
               Envíos a toda Colombia.
             </p>

@@ -14,7 +14,7 @@ export const FEATURED = {
   heroImage: "/editorial/laminadora-arepas.jpg",
   /** Foto de ambiente (máquina con montañas del Quindío) para secciones internas. */
   sceneImage: "/editorial/laminadora-hero.jpg",
-  line: "Arepas parejas, una tras otra. Te asesoramos según tu producción.",
+  line: "Arepas parejas, una tras otra. Fabricada sobre pedido según tu producción.",
   /** Familia del menú donde también aparece. */
   group: "Procesamiento",
   keywords: ["laminadora", "laminadoras", "laminar", "lamina", "arepa", "arepas", "masa"],

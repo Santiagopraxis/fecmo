@@ -21,7 +21,7 @@ export function Footer({ categories }: { categories: Category[] }) {
           <div className="col-span-2 md:col-span-4 lg:col-span-4">
             <Image src="/brand/fecmo-logo.png" alt="Industrias FECMO" width={900} height={352} className="h-12 w-auto" />
             <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-ink-2">
-              Equipos industriales para el sector de alimentos: asesoría, venta y envío a toda Colombia. Visítanos en nuestra tienda de Armenia, Quindío.
+              Fabricantes de maquinaria industrial sobre pedido para el sector de alimentos. Tienda en Armenia, Quindío, y envíos a toda Colombia.
             </p>
             <a
               href={buildWhatsAppLink("Hola, quiero más información sobre los equipos de Industrias FECMO.")}

@@ -15,7 +15,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Laminadoras de arepas industriales",
   description:
-    "Laminadoras de arepas industriales en Industrias FECMO. Te asesoramos para elegir el modelo según tu producción diaria. Garantía y envíos a toda Colombia.",
+    "Laminadoras de arepas fabricadas sobre pedido por Industrias FECMO, según tu producción diaria. Asesoría, garantía y envíos a toda Colombia.",
   alternates: { canonical: FEATURED.href },
   openGraph: { images: [FEATURED.heroImage] },
 };
@@ -49,7 +49,7 @@ export default function LaminadorasPage() {
         crumbs={[{ label: "Inicio", href: "/" }, { label: "Catálogo", href: "/productos" }, { label: FEATURED.short }]}
         label={FEATURED.badge}
         title={FEATURED.name}
-        lead="El corazón de una línea de arepas: lámina pareja, arepas del mismo tamaño y menos mano de obra. Te asesoramos según tu producción."
+        lead="El corazón de una línea de arepas: lámina pareja, arepas del mismo tamaño y menos mano de obra. Fabricada sobre pedido según tu producción."
         image={FEATURED.heroImage}
       />
 
@@ -57,7 +57,7 @@ export default function LaminadorasPage() {
       <section className="border-b border-line bg-white">
         <div className="wrap flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-[16px] leading-snug text-ink-2">
-            Cada laminadora se configura según tu producción. Cuéntanos tres datos y un asesor te recomienda el modelo y te envía la cotización.
+            Fabricamos cada laminadora sobre pedido, según tu producción. Cuéntanos tres datos y un asesor te recomienda la configuración y te envía la cotización.
           </p>
           <div className="flex flex-wrap gap-2">
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-lux btn-lux-dark">
@@ -101,8 +101,8 @@ export default function LaminadorasPage() {
             />
           </div>
           <div className="lg:col-span-6 lg:pt-4">
-            <p className="lbl text-ink-3">Asesoría antes de comprar</p>
-            <LineReveal lines={["Te ayudamos a elegir", "el modelo correcto."]} className="t-sec mt-3 text-brand-navy-dark" />
+            <p className="lbl text-ink-3">Fabricación sobre pedido</p>
+            <LineReveal lines={["La fabricamos según", "lo que produces."]} className="t-sec mt-3 text-brand-navy-dark" />
             <ol className="mt-8 divide-y divide-line border-y border-line">
               {QUESTIONS.map((x, i) => (
                 <li key={x.n}>

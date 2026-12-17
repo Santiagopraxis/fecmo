@@ -66,6 +66,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
     sku: product.id,
     url: `${SITE_URL}/productos/${product.categorySlug}/${product.slug}`,
     category: product.category,
+    ...(product.categorySlug === "importados" ? {} : { brand: { "@type": "Brand", name: "Industrias FECMO" } }),
     image: product.images.map((src) => `${SITE_URL}${src}`),
     description: specEntries.map(([k, v]) => `${prettyLabel(k)}: ${prettySpec(v)}`).join(". "),
     ...(product.price
@@ -197,7 +198,7 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
                   <Plus className="h-4 w-4 text-brand-navy-dark transition-transform duration-300 group-open:rotate-45" />
                 </summary>
                 <p className="pb-5 text-[14px] leading-relaxed text-ink-2">
-                  Cada equipo tiene garantía por defectos de fabricación, y nosotros la gestionamos con el fabricante. Si tienes una duda de uso o mantenimiento, escríbenos por WhatsApp y te atiende un asesor.
+                  Cada equipo tiene garantía por defectos de fabricación. Si tienes una duda de uso o mantenimiento, escríbenos por WhatsApp y te atiende un asesor.
                 </p>
               </details>
             </div>
@@ -207,8 +208,8 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
 
       <FullBleed
         image={mood}
-        label="Asesoría FECMO"
-        title={["Te ayudamos a elegir", "el equipo correcto."]}
+        label="Fabricación sobre pedido"
+        title={["Lo fabricamos según", "lo que necesitas."]}
         cta={{ href: "/contacto", label: "Hablar con un asesor" }}
         height="h-[85svh] min-h-[520px]"
         align="bottom-left"

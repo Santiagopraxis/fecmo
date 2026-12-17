@@ -27,7 +27,7 @@ export function organizationJsonLd() {
         "@type": "Store",
         "@id": `${SITE_URL}/#store`,
         name: COMPANY.brand,
-        description: "Equipos industriales en acero inoxidable para el sector de alimentos: asesoría, venta, envío y garantía en toda Colombia.",
+        description: "Fabricantes de maquinaria industrial en acero inoxidable, sobre pedido, para el sector de alimentos. Tienda en Armenia y envíos a toda Colombia.",
         url: SITE_URL,
         image: `${SITE_URL}/editorial/estudio.jpg`,
         telephone: `+${COMPANY.whatsapp}`,

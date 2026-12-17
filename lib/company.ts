@@ -21,9 +21,9 @@ export const COMPANY = {
   email: null as string | null,
   /** Horario de atención al cliente. */
   hours: "lunes a sábado, de 8:00 a. m. a 5:00 p. m.",
-  /** Días hábiles de alistamiento + despacho que se informan antes de pagar (Ley 1480, art. 50 lit. h). */
+  /** Días hábiles de fabricación + despacho que se informan antes de pagar (Ley 1480, art. 50 lit. h). */
   deliveryBusinessDays: null as number | null,
-  /** Meses de garantía de los equipos que vende FECMO (si no se informa, la ley fija 1 año). */
+  /** Meses de garantía de los equipos fabricados por FECMO (si no se informa, la ley fija 1 año). */
   warrantyMonths: null as number | null,
   /** ¿Los precios publicados incluyen IVA? */
   pricesIncludeVat: null as boolean | null,
@@ -43,7 +43,7 @@ const FIELD_LABELS: Record<(typeof REQUIRED_FOR_LEGAL)[number], string> = {
   legalName: "razón social",
   nit: "NIT",
   email: "correo de atención",
-  deliveryBusinessDays: "tiempo de alistamiento y despacho",
+  deliveryBusinessDays: "tiempo de fabricación y despacho",
   warrantyMonths: "meses de garantía",
   shippingPolicy: "política de envío",
   pricesIncludeVat: "si los precios incluyen IVA",
